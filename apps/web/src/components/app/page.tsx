@@ -1,9 +1,9 @@
 import { cn } from "@/lib/utils"
 
-/** Main content area for list and admin screens (24px / 28px padding, 16px rhythm). */
+/** Main content area for list and admin screens (1.5em / 1.75em padding, 1em rhythm). */
 export function PageBody({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <main className={cn("flex min-w-0 flex-1 flex-col gap-4 px-7 py-6", className)}>{children}</main>
+    <main className={cn("page-body flex min-w-0 flex-1 flex-col gap-4 px-7 py-6", className)}>{children}</main>
   )
 }
 
@@ -22,16 +22,16 @@ export function PageHeader({
 }) {
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <div className={cn("flex gap-1", inline ? "items-baseline gap-3" : "flex-col")}>
+      <div className={cn("flex gap-1", inline ? "flex-wrap items-baseline gap-3" : "flex-col")}>
         <h1 className="text-xl leading-7 font-semibold">{title}</h1>
         {description && <span className="text-sm text-muted-foreground">{description}</span>}
       </div>
-      {actions && <div className="ml-auto flex items-center gap-3">{actions}</div>}
+      {actions && <div className="ml-auto flex flex-wrap items-center gap-3">{actions}</div>}
     </div>
   )
 }
 
-/** White card with a 1px border and 12px radius, used for tables and panels. */
+/** White card with a 0.0625em border and 0.75em radius, used for tables and panels. */
 export function Panel({
   children,
   className,
@@ -44,7 +44,7 @@ export function Panel({
   )
 }
 
-/** Panel heading row (14px / 18px padding, bottom border). */
+/** Panel heading row (0.875em / 1.125em padding, bottom border). */
 export function PanelHeader({
   title,
   description,
@@ -57,12 +57,12 @@ export function PanelHeader({
   className?: string
 }) {
   return (
-    <div className={cn("flex items-center gap-2 border-b border-border px-[18px] py-3.5", className)}>
+    <div className={cn("flex flex-wrap items-center gap-2 border-b border-border px-[1.125em] py-3.5", className)}>
       <div className="flex min-w-0 flex-col gap-0.5">
-        <h2 className="text-[15px] font-semibold">{title}</h2>
-        {description && <span className="text-[13px] text-muted-foreground">{description}</span>}
+        <h2 className="text-[0.9375rem] font-semibold">{title}</h2>
+        {description && <span className="text-[0.8125rem] text-muted-foreground">{description}</span>}
       </div>
-      {actions && <div className="ml-auto flex items-center gap-2">{actions}</div>}
+      {actions && <div className="ml-auto flex flex-wrap items-center gap-2">{actions}</div>}
     </div>
   )
 }
@@ -70,7 +70,7 @@ export function PanelHeader({
 /** Small uppercase section label ("CHECK THESE FIRST"). */
 export function Eyebrow({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <span className={cn("text-[11px] font-semibold tracking-[0.06em] text-faint uppercase", className)}>
+    <span className={cn("text-[0.6875rem] font-semibold tracking-[0.06em] text-faint uppercase", className)}>
       {children}
     </span>
   )

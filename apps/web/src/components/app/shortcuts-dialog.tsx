@@ -23,7 +23,7 @@ export function ShortcutsDialog({
 }) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="gap-4 rounded-2xl p-6 sm:max-w-[420px]">
+      <DialogContent className="gap-4 rounded-2xl p-6 sm:max-w-[26.25em]">
         <DialogHeader>
           <DialogTitle className="text-lg font-semibold">Keyboard shortcuts</DialogTitle>
           <DialogDescription>Work through the queue without the mouse.</DialogDescription>

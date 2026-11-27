@@ -8,7 +8,8 @@ import { GridHead, GridRow, GridTable } from "@/components/app/grid-table"
 import { Switch } from "@/components/ui/switch"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 
-const COLUMNS = "170px minmax(0, 1fr) 120px 260px 110px 90px 110px"
+const LABELS = ["Category", "Description", "Share of email", "Mode", "Min. confidence", "Examples", "Auto-send"]
+const COLUMNS = "10.625rem minmax(0, 1fr) 7.5rem 16.25rem 6.875rem 5.625rem 6.875rem"
 const MODES: readonly CategoryMode[] = ["Draft", "Needs a look", "Skip"]
 
 export function CategoriesView() {
@@ -18,21 +19,13 @@ export function CategoriesView() {
   const maxShare = Math.max(...categories.map((c) => c.share))
 
   return (
-    <GridTable minWidth={1000}>
-      <GridHead columns={COLUMNS} className="gap-3.5">
-        <span>Category</span>
-        <span>Description</span>
-        <span>Share of email</span>
-        <span>Mode</span>
-        <span>Min. confidence</span>
-        <span>Examples</span>
-        <span>Auto-send</span>
-      </GridHead>
+    <GridTable wide>
+      <GridHead columns={COLUMNS} labels={LABELS} className="gap-3.5" />
       {categories.map((c) => (
-        <GridRow key={c.name} columns={COLUMNS} className="gap-3.5">
+        <GridRow labels={LABELS} key={c.name} columns={COLUMNS} className="gap-3.5">
           <span className="text-sm font-semibold">{c.name}</span>
-          <span className="text-[13px] leading-[18px] text-muted-foreground">{c.description}</span>
-          <span className="flex items-center gap-2 text-[13px]">
+          <span className="text-[0.8125rem] leading-[1.125rem] text-muted-foreground">{c.description}</span>
+          <span className="flex items-center gap-2 text-[0.8125rem]">
             <span aria-hidden className="h-1.5 w-14 overflow-hidden rounded-full bg-border">
               <span className="block h-full bg-primary" style={{ width: `${Math.round((c.share / maxShare) * 100)}%` }} />
             </span>
@@ -45,8 +38,8 @@ export function CategoriesView() {
             options={MODES}
             onChange={(m) => setModes((s) => ({ ...s, [c.name]: m }))}
           />
-          <span className="text-[13px]">{c.minConfidence}</span>
-          <a href="#" className="text-[13px] font-semibold text-accent-foreground hover:underline">
+          <span className="text-[0.8125rem]">{c.minConfidence}</span>
+          <a href="#" className="text-[0.8125rem] font-semibold text-accent-foreground hover:underline">
             {c.examples} emails
           </a>
           <Tooltip>

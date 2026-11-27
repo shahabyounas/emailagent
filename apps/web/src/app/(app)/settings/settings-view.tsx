@@ -18,12 +18,12 @@ export function SettingsView() {
   const [threshold, setThreshold] = useState<(typeof THRESHOLDS)[number]>("Medium")
 
   return (
-    <div className="grid grid-cols-2 items-start gap-4">
+    <div className="grid grid-cols-1 xl:grid-cols-2 items-start gap-4">
       <Panel>
         <PanelHeader
           title="AI models per step"
           actions={
-            <span className="inline-flex items-center gap-[5px] text-xs text-muted-foreground">
+            <span className="inline-flex items-center gap-[0.3125em] text-xs text-muted-foreground">
               <Lock className="size-3" strokeWidth={2} aria-hidden />
               Read-only in this version
             </span>
@@ -32,11 +32,11 @@ export function SettingsView() {
         {modelSteps.map((m) => (
           <div
             key={m.step}
-            className="grid min-h-[52px] grid-cols-[120px_minmax(0,1fr)_110px] items-center gap-3 border-b border-divider px-[18px] last:border-b-0"
+            className="model-step grid min-h-[3.25em] grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_auto] items-center gap-3 border-b border-divider px-[1.125em] last:border-b-0"
           >
             <span className="text-sm font-semibold">{m.step}</span>
             <span className="flex flex-col">
-              <span className="font-mono text-[13px]">{m.model}</span>
+              <span className="font-mono text-[0.8125rem]">{m.model}</span>
               <span className="text-xs text-muted-foreground">{m.what}</span>
             </span>
             <span className="text-right text-xs text-muted-foreground">{m.cost}</span>
@@ -52,9 +52,9 @@ export function SettingsView() {
         {mailboxes.map((b) => {
           const on = shadow[b.address]
           return (
-            <div key={b.address} className="flex min-h-[52px] items-center gap-3 border-b border-divider px-[18px] last:border-b-0">
+            <div key={b.address} className="flex min-h-[3.25em] items-center gap-3 border-b border-divider px-[1.125em] last:border-b-0">
               <span className="flex flex-1 flex-col">
-                <span className="font-mono text-[13px]">{b.address}</span>
+                <span className="font-mono text-[0.8125rem]">{b.address}</span>
                 <span className="text-xs text-muted-foreground">{b.note}</span>
               </span>
               <span className={cn("text-xs font-semibold", on ? "text-foreground" : "text-green")}>
@@ -71,9 +71,9 @@ export function SettingsView() {
         })}
       </Panel>
 
-      <Panel className="flex flex-col gap-3 p-[18px]">
-        <h2 className="text-[15px] font-semibold">Needs a look threshold</h2>
-        <span className="text-[13px] text-muted-foreground">
+      <Panel className="flex flex-col gap-3 p-[1.125em]">
+        <h2 className="text-[0.9375rem] font-semibold">Needs a look threshold</h2>
+        <span className="text-[0.8125rem] text-muted-foreground">
           Send an email to Needs a look when the classifier’s confidence is below:
         </span>
         <Segmented
@@ -81,21 +81,21 @@ export function SettingsView() {
           value={threshold}
           options={THRESHOLDS}
           onChange={setThreshold}
-          className="max-w-[360px]"
+          className="max-w-[22.5em]"
         />
         <span className="text-xs text-faint">Categories can set a stricter minimum on the Categories page.</span>
       </Panel>
 
-      <Panel className="flex flex-col gap-3 p-[18px]">
-        <h2 className="text-[15px] font-semibold">Data retention</h2>
-        <div className="flex max-w-[360px] flex-col gap-1.5">
-          <label htmlFor="ret" className="text-[13px] font-semibold">
+      <Panel className="flex flex-col gap-3 p-[1.125em]">
+        <h2 className="text-[0.9375rem] font-semibold">Data retention</h2>
+        <div className="flex max-w-[22.5em] flex-col gap-1.5">
+          <label htmlFor="ret" className="text-[0.8125rem] font-semibold">
             Keep email copies, drafts and agent traces for
           </label>
           <select
             id="ret"
             defaultValue="12 months"
-            className="h-[38px] rounded-lg border border-border bg-card px-2.5 text-sm text-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30 focus-visible:outline-none"
+            className="h-[2.375em] rounded-lg border border-border bg-card px-2.5 text-sm text-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30 focus-visible:outline-none"
           >
             <option>3 months</option>
             <option>12 months</option>

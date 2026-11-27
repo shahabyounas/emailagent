@@ -6,6 +6,7 @@ import { Toaster } from "@/components/ui/sonner"
 import { TooltipProvider } from "@/components/ui/tooltip"
 
 import "./globals.css"
+import "./responsive.css"
 
 const inter = Inter({
   variable: "--font-inter",
@@ -19,9 +20,9 @@ const jetbrainsMono = JetBrains_Mono({
 })
 
 export const metadata: Metadata = {
-  title: "Email Agent",
+  title: "Email Agent · SEPATRA",
   description:
-    "Reads incoming customer emails, drafts replies with the right facts, and waits for you to check and send.",
+    "SEPATRA Email Agent reads incoming customer emails, drafts replies with the right facts, and waits for you to check and send.",
 }
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

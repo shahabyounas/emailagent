@@ -21,9 +21,9 @@ export function InitialsAvatar({
       aria-label={label}
       title={label}
       className={cn(
-        "inline-flex size-[30px] shrink-0 items-center justify-center rounded-full text-[11px] font-semibold",
+        "inline-flex size-[1.875em] shrink-0 items-center justify-center rounded-full text-[0.6875rem] font-semibold",
         muted ? "bg-subtle text-muted-foreground" : "bg-avatar text-avatar-foreground",
-        ring && "border-2 border-card shadow-[0_0_0_1.5px_var(--primary)]",
+        ring && "border-2 border-card shadow-[0_0_0_0.09375em_var(--primary)]",
         className
       )}
     >

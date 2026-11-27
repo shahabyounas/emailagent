@@ -1,14 +1,16 @@
 "use client"
 
-import { useState } from "react"
+import { useRef, useState } from "react"
 import Link from "next/link"
 
+import { focusDetailOnNarrowScreen } from "@/lib/focus-detail"
 import { cn } from "@/lib/utils"
 import { sent, sentDiffs, type EditLevel } from "@/lib/sample-data/work"
-import { GridHead, GridTable, TwoLine } from "@/components/app/grid-table"
+import { GridCells, GridHead, GridTable, TwoLine } from "@/components/app/grid-table"
 import { Panel } from "@/components/app/page"
 
-const COLUMNS = "minmax(0, 1fr) 84px 80px 64px 112px 64px"
+const LABELS = ["Customer · subject", "Sent by", "From", "Time", "Edit level", "To send"]
+const COLUMNS = "minmax(0, 1fr) 5.25rem 5rem 4rem 7rem 4rem"
 
 const dots: Record<EditLevel, number> = { Unchanged: 1, "Light edit": 2, "Heavy edit": 3 }
 
@@ -26,21 +28,15 @@ function EditLevelChip({ level }: { level: EditLevel }) {
 }
 
 export function SentView() {
+  const detailRef = useRef<HTMLElement>(null)
   const [selectedId, setSelectedId] = useState("x3")
   const current = sent.find((s) => s.id === selectedId)!
   const diff = sentDiffs[selectedId]
 
   return (
-    <div className="grid grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] items-start gap-4">
+    <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] items-start gap-4">
       <GridTable>
-        <GridHead columns={COLUMNS}>
-          <span>Customer · subject</span>
-          <span>Sent by</span>
-          <span>From</span>
-          <span>Time</span>
-          <span>Edit level</span>
-          <span>To send</span>
-        </GridHead>
+        <GridHead columns={COLUMNS} labels={LABELS} />
         {sent.map((r) => {
           const sel = r.id === selectedId
           return (
@@ -49,34 +45,39 @@ export function SentView() {
               type="button"
               role="row"
               aria-current={sel ? "true" : undefined}
-              onClick={() => setSelectedId(r.id)}
-              style={{ gridTemplateColumns: COLUMNS }}
+              onClick={() => {
+                  setSelectedId(r.id)
+                  focusDetailOnNarrowScreen(detailRef.current)
+                }}
+              style={{ "--columns": COLUMNS } as React.CSSProperties}
               className={cn(
                 "grid min-h-14 w-full cursor-pointer items-center gap-3 border-b border-border px-4 text-left last:border-b-0 hover:bg-row-selected/60",
                 sel && "bg-row-selected outline-2 -outline-offset-2 outline-primary hover:bg-row-selected"
               )}
             >
-              <TwoLine primary={r.customer} secondary={r.subject} />
-              <span className="text-[13px]">{r.by}</span>
-              <span className="text-[13px] text-muted-foreground">{r.from}</span>
-              <span className="text-[13px] text-muted-foreground">{r.time}</span>
-              <EditLevelChip level={r.level} />
-              <span className="text-[13px] text-muted-foreground">{r.took}</span>
+              <GridCells labels={LABELS}>
+                <TwoLine primary={r.customer} secondary={r.subject} />
+                <span className="text-[0.8125rem]">{r.by}</span>
+                <span className="text-[0.8125rem] text-muted-foreground">{r.from}</span>
+                <span className="text-[0.8125rem] text-muted-foreground">{r.time}</span>
+                <EditLevelChip level={r.level} />
+                <span className="text-[0.8125rem] text-muted-foreground">{r.took}</span>
+              </GridCells>
             </button>
           )
         })}
       </GridTable>
 
-      <Panel aria-label="What changed" className="flex flex-col">
-        <div className="flex flex-col gap-1 border-b border-border px-[18px] py-3.5">
-          <h2 className="text-[15px] font-semibold">{current.subject}</h2>
-          <span className="text-[13px] text-muted-foreground">
+      <Panel ref={detailRef} tabIndex={-1} aria-label="What changed" className="flex flex-col">
+        <div className="flex flex-col gap-1 border-b border-border px-[1.125em] py-3.5">
+          <h2 className="text-[0.9375rem] font-semibold">{current.subject}</h2>
+          <span className="text-[0.8125rem] text-muted-foreground">
             {diff?.meta ?? `${current.customer} · sent by ${current.by} from ${current.from === "App" ? "the app" : "Outlook"} · ${current.level}`}
           </span>
         </div>
         {diff ? (
           <>
-            <div className="flex gap-3.5 border-b border-border px-[18px] py-2.5 text-xs text-muted-foreground">
+            <div className="flex gap-3.5 border-b border-border px-[1.125em] py-2.5 text-xs text-muted-foreground">
               <span className="inline-flex items-center gap-1.5">
                 <span className="line-through">removed</span> AI text taken out
               </span>
@@ -84,7 +85,7 @@ export function SentView() {
                 <span className="border-b-2 border-primary bg-accent px-0.5 text-accent-foreground">added</span> your words
               </span>
             </div>
-            <div className="flex flex-col gap-3 px-[18px] py-4 text-sm leading-[22px]">
+            <div className="flex flex-col gap-3 px-[1.125em] py-4 text-sm leading-[1.375rem]">
               {diff.paragraphs.map((para, i) => (
                 <p key={i} className="whitespace-pre-line">
                   {para.map((run, j) =>
@@ -103,13 +104,13 @@ export function SentView() {
                 </p>
               ))}
             </div>
-            <div className="flex gap-4 border-t border-border px-[18px] py-3 text-xs text-muted-foreground">
+            <div className="flex gap-4 border-t border-border px-[1.125em] py-3 text-xs text-muted-foreground">
               <span>{diff.summary}</span>
               <span>{diff.timing}</span>
             </div>
           </>
         ) : (
-          <div className="flex flex-col gap-3 px-[18px] py-4 text-sm text-muted-foreground">
+          <div className="flex flex-col gap-3 px-[1.125em] py-4 text-sm text-muted-foreground">
             <p>
               {current.level === "Unchanged"
                 ? "Sent exactly as the agent wrote it."

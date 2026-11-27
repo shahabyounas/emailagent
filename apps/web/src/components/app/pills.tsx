@@ -28,7 +28,7 @@ export const FlagIcon = ({ kind, className }: { kind: FlagKind; className?: stri
 export function FlagBadge({ kind, label, className }: { kind: FlagKind; label: string; className?: string }) {
   return (
     <Badge variant={kind} className={cn("min-w-0 gap-1 font-medium", className)}>
-      <FlagIcon kind={kind} className="size-[13px]!" />
+      <FlagIcon kind={kind} className="size-[0.8125em]!" />
       <span className="truncate">{label}</span>
     </Badge>
   )
@@ -77,7 +77,7 @@ export function StatusPill({ status }: { status: DraftStatus }) {
   return (
     <span
       className={cn(
-        "inline-flex h-6 items-center gap-1.5 justify-self-start rounded-full border px-[9px] text-xs font-semibold whitespace-nowrap",
+        "inline-flex h-6 items-center gap-1.5 justify-self-start rounded-full border px-[0.5625em] text-xs font-semibold whitespace-nowrap",
         className
       )}
     >
@@ -101,7 +101,7 @@ export function StatePill({
   return (
     <span
       className={cn(
-        "inline-flex h-6 items-center gap-1.5 justify-self-start rounded-full border px-[9px] text-xs font-semibold",
+        "inline-flex h-6 items-center gap-1.5 justify-self-start rounded-full border px-[0.5625em] text-xs font-semibold",
         tone === "green" && "border-green-border bg-green-bg text-green",
         tone === "neutral" && "border-border bg-subtle text-muted-foreground",
         tone === "red" && "border-red-border bg-red-bg text-red"
@@ -126,8 +126,8 @@ export function ConfidenceMeter({ level }: { level: ConfidenceLevel }) {
       {[8, 11, 14].map((h, i) => (
         <span
           key={h}
-          className={cn("w-1 rounded-[1px]", i < bars ? "bg-primary" : "bg-skeleton")}
-          style={{ height: h }}
+          className={cn("w-1 rounded-[0.0625em]", i < bars ? "bg-primary" : "bg-skeleton")}
+          style={{ height: `${h / 16}em` }}
         />
       ))}
     </span>

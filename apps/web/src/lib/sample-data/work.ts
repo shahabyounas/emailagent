@@ -24,7 +24,7 @@ export const needsALook: NeedsLookItem[] = [
     age: "20 min",
     time: "Today, 10:02",
     mailbox: "ops@",
-    body: "Hello,\n\nPlease find our order confirmation attached for 40 rolls of pallet wrap. Can you confirm which delivery slots next week work for your Leeds depot?\n\nRegards,\nAccounts team, Verdant Packaging",
+    body: "Hello,\n\nPlease find our order confirmation attached for 40 rolls of pallet wrap. Can you confirm which delivery slots next week work for your Atlanta depot?\n\nRegards,\nAccounts team, Verdant Packaging",
   },
   {
     id: "n2",
@@ -42,13 +42,13 @@ export const needsALook: NeedsLookItem[] = [
     id: "n3",
     sender: "Rachel Moss · r.moss@mail.example",
     subject: "Moving my workshop, can you help?",
-    preview: "I’m moving a small pottery workshop from Stoke to Bristol next month…",
+    preview: "I’m moving a small pottery workshop from Pittsburgh to Boston next month…",
     reason: "Personal address, not matched to a customer. Could be a new customer.",
     confidence: "Low",
     age: "1 h",
     time: "Today, 09:05",
-    mailbox: "quotes@",
-    body: "Hi,\n\nI’m moving a small pottery workshop from Stoke to Bristol next month: two kilns and about 12 boxes. Is this something you do?\n\nRachel",
+    mailbox: "quote@",
+    body: "Hi,\n\nI’m moving a small pottery workshop from Pittsburgh to Boston next month: two kilns and about 12 boxes. Is this something you do?\n\nRachel",
   },
 ]
 
@@ -133,7 +133,7 @@ export const skipped: SkippedItem[] = [
     id: "s1",
     sender: "tickets@halden-outdoor.example",
     subject: "Booking request #4471: collection 3 Dec, 4 pallets",
-    preview: "New request from Halden Outdoor’s ticketing system: collect 4 pallets from Kendal…",
+    preview: "New request from Halden Outdoor’s ticketing system: collect 4 pallets from Knoxville…",
     kind: "Rule",
     reason: "Bulk mail headers",
     group: "Bulk mail headers",
@@ -199,7 +199,7 @@ export const sent: SentItem[] = [
   { id: "x2", customer: "Lund & Co", subject: "Re: Copy of bill of lading for SHP-10301", by: "Ben", from: "App", time: "09:05", level: "Unchanged", took: "12 min" },
   { id: "x3", customer: "Orbit Electronics", subject: "Re: Change collection date BK-56002", by: "Amira", from: "Outlook", time: "08:51", level: "Light edit", took: "22 min" },
   { id: "x4", customer: "Kestrel Home Goods", subject: "Re: Invoice INV-20877", by: "Amira", from: "App", time: "Yesterday", level: "Heavy edit", took: "1 h 10" },
-  { id: "x5", customer: "Brandt Ceramics", subject: "Re: Quote: 6 pallets Manchester to Rotterdam", by: "Daniel", from: "App", time: "23 Nov", level: "Light edit", took: "45 min" },
+  { id: "x5", customer: "Brandt Ceramics", subject: "Re: Quote: 6 pallets Charlotte to Rotterdam", by: "Daniel", from: "App", time: "23 Nov", level: "Light edit", took: "45 min" },
 ]
 
 /** What changed between the AI draft and the sent reply. `removed` / `added` runs drive the diff view. */
@@ -222,7 +222,7 @@ export const sentDiffs: Record<string, { meta: string; paragraphs: DiffRun[][]; 
         { text: " " },
         { text: "The driver will call 30 minutes before arrival.", change: "added" },
       ],
-      [{ text: "Kind regards,\nAmira Khan\nOperations, Northline Freight" }],
+      [{ text: "Kind regards,\nAmira Khan\nOperations, SEPATRA" }],
     ],
     summary: "2 changes · 14 words added",
     timing: "Arrived 08:29 · sent 08:51",

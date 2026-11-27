@@ -8,7 +8,7 @@ export const people: Record<Person["id"], Person> = {
     firstName: "Amira",
     role: "Operations coordinator",
     isAdmin: false,
-    email: "amira.khan@northline.example",
+    email: "amira.khan@sepatra.ai",
   },
   daniel: {
     id: "daniel",
@@ -17,7 +17,7 @@ export const people: Record<Person["id"], Person> = {
     firstName: "Daniel",
     role: "Account manager",
     isAdmin: false,
-    email: "daniel.osei@northline.example",
+    email: "daniel.osei@sepatra.ai",
   },
   priya: {
     id: "priya",
@@ -26,7 +26,7 @@ export const people: Record<Person["id"], Person> = {
     firstName: "Priya",
     role: "Operations manager · Admin",
     isAdmin: true,
-    email: "priya.shah@northline.example",
+    email: "priya.shah@sepatra.ai",
   },
   ben: {
     id: "ben",
@@ -35,8 +35,8 @@ export const people: Record<Person["id"], Person> = {
     firstName: "Ben",
     role: "Operations coordinator",
     isAdmin: false,
-    email: "ben@northline.example",
+    email: "ben@sepatra.ai",
   },
 }
 
-export const organisation = { name: "Northline Freight", branch: "UK" }
+export const organisation = { name: "SEPATRA", branch: "US" }

@@ -23,9 +23,9 @@ function Mark({ seg }: { seg: Segment }) {
       title={seg.tip}
       className={cn(
         seg.mark === "amber" &&
-          "rounded-[3px] bg-amber-highlight px-0.5 py-px shadow-[inset_0_-2px_0_var(--amber-line)]",
+          "rounded-[0.1875em] bg-amber-highlight px-0.5 py-[0.0625em] shadow-[inset_0_-0.125em_0_var(--amber-line)]",
         seg.mark === "red" &&
-          "rounded-[3px] bg-red-highlight px-0.5 py-px underline decoration-red-line decoration-wavy underline-offset-4 shadow-[inset_0_-2px_0_var(--red-line)]",
+          "rounded-[0.1875em] bg-red-highlight px-0.5 py-[0.0625em] underline decoration-red-line decoration-wavy underline-offset-4 shadow-[inset_0_-0.125em_0_var(--red-line)]",
         seg.mark === "ref" && "border-b border-dotted border-muted-foreground"
       )}
     >
@@ -89,16 +89,16 @@ export function DraftPane({ editorRef, ...props }: DraftPaneProps) {
       className="flex h-full min-h-0 flex-col overflow-hidden rounded-xl border border-border bg-card"
     >
       <div className="flex h-11 shrink-0 items-center gap-2.5 border-b border-border bg-ai-strip px-4">
-        <Sparkles className="size-[15px] text-accent-foreground" strokeWidth={2} aria-hidden />
-        <h2 className="text-[13px] font-semibold text-accent-foreground">AI draft · version {versionNumber}</h2>
+        <Sparkles className="size-[0.9375em] text-accent-foreground" strokeWidth={2} aria-hidden />
+        <h2 className="text-[0.8125rem] font-semibold text-accent-foreground">AI draft · version {versionNumber}</h2>
         {versionCount > 1 && (
-          <span className="inline-flex h-[26px] items-center gap-0.5 rounded-md border border-border bg-card px-0.5">
+          <span className="inline-flex h-[1.625em] items-center gap-0.5 rounded-md border border-border bg-card px-0.5">
             <button
               type="button"
               aria-label="Previous version"
               disabled={versionNumber <= 1}
               onClick={() => props.onVersionChange(versionNumber - 1)}
-              className="inline-flex size-[22px] cursor-pointer items-center justify-center text-muted-foreground disabled:opacity-40"
+              className="inline-flex size-[1.375em] cursor-pointer items-center justify-center text-muted-foreground disabled:opacity-40"
             >
               <ChevronLeft className="size-3.5" strokeWidth={2} aria-hidden />
             </button>
@@ -110,7 +110,7 @@ export function DraftPane({ editorRef, ...props }: DraftPaneProps) {
               aria-label="Next version"
               disabled={versionNumber >= versionCount}
               onClick={() => props.onVersionChange(versionNumber + 1)}
-              className="inline-flex size-[22px] cursor-pointer items-center justify-center text-muted-foreground disabled:opacity-40"
+              className="inline-flex size-[1.375em] cursor-pointer items-center justify-center text-muted-foreground disabled:opacity-40"
             >
               <ChevronRight className="size-3.5" strokeWidth={2} aria-hidden />
             </button>
@@ -118,22 +118,22 @@ export function DraftPane({ editorRef, ...props }: DraftPaneProps) {
         )}
         <span className="ml-auto inline-flex items-center gap-1.5 text-xs text-muted-foreground">
           {busy ? (
-            <Loader2 className="size-[13px] animate-spin" strokeWidth={2.25} aria-hidden />
+            <Loader2 className="size-[0.8125em] animate-spin" strokeWidth={2.25} aria-hidden />
           ) : (
-            <Check className="size-[13px]" strokeWidth={2.25} aria-hidden />
+            <Check className="size-[0.8125em]" strokeWidth={2.25} aria-hidden />
           )}
           {busy ? "Writing…" : edited ? "Edited · saved" : "Saved"}
         </span>
       </div>
 
-      <dl className="grid shrink-0 grid-cols-[44px_minmax(0,1fr)] gap-y-1 border-b border-border px-4 py-2.5 text-[13px]">
+      <dl className="grid shrink-0 grid-cols-[2.75em_minmax(0,1fr)] gap-y-1 border-b border-border px-4 py-2.5 text-[0.8125rem]">
         <dt className="text-faint">To</dt>
         <dd className="truncate">{draft.to}</dd>
         <dt className="text-faint">From</dt>
         <dd className="font-mono text-xs leading-5">{draft.from}</dd>
       </dl>
 
-      <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4 text-sm leading-[22px]">
+      <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4 text-sm leading-[1.375rem]">
         {busy ? (
           <div role="status" aria-live="polite" className="flex flex-col gap-3.5 pt-1">
             <span className="text-sm font-semibold">
@@ -143,7 +143,7 @@ export function DraftPane({ editorRef, ...props }: DraftPaneProps) {
               {steps.map((s) => (
                 <li
                   key={s.label}
-                  className={cn("flex items-center gap-2.5 text-[13px]", s.state === "todo" && "text-faint")}
+                  className={cn("flex items-center gap-2.5 text-[0.8125rem]", s.state === "todo" && "text-faint")}
                 >
                   {s.state === "done" && <Check className="size-4 text-green" strokeWidth={2.25} aria-hidden />}
                   {s.state === "doing" && (
@@ -186,25 +186,25 @@ export function DraftPane({ editorRef, ...props }: DraftPaneProps) {
       </div>
 
       <div className="flex shrink-0 flex-wrap items-center gap-2 border-t border-border px-4 py-2.5">
-        <Paperclip className="size-[15px] text-faint" strokeWidth={2} aria-hidden />
+        <Paperclip className="size-[0.9375em] text-faint" strokeWidth={2} aria-hidden />
         {props.attachments.map((a) => (
           <span
             key={a.name}
-            className="inline-flex h-[30px] items-center gap-2 rounded-[7px] border border-dashed border-accent-border-strong bg-accent pr-1.5 pl-2.5 text-xs"
+            className="inline-flex h-[1.875em] items-center gap-2 rounded-[0.4375em] border border-dashed border-accent-border-strong bg-accent pr-1.5 pl-2.5 text-xs"
           >
             <span className="font-medium">{a.name}</span>
             <span className="text-faint">{a.size}</span>
-            <span className="inline-flex items-center gap-[3px] font-semibold text-accent-foreground">
-              <Sparkles className="size-[11px]" strokeWidth={2.25} aria-hidden />
+            <span className="inline-flex items-center gap-[0.1875em] font-semibold text-accent-foreground">
+              <Sparkles className="size-[0.6875em]" strokeWidth={2.25} aria-hidden />
               Suggested by AI
             </span>
             <button
               type="button"
               aria-label={`Remove ${a.name}`}
               onClick={() => props.onRemoveAttachment(a.name)}
-              className="inline-flex size-[22px] cursor-pointer items-center justify-center text-muted-foreground hover:text-foreground"
+              className="inline-flex size-[1.375em] cursor-pointer items-center justify-center text-muted-foreground hover:text-foreground"
             >
-              <X className="size-[13px]" strokeWidth={2} aria-hidden />
+              <X className="size-[0.8125em]" strokeWidth={2} aria-hidden />
             </button>
           </span>
         ))}
@@ -226,7 +226,7 @@ export function DraftPane({ editorRef, ...props }: DraftPaneProps) {
               type="button"
               disabled={busy || !canAct}
               onClick={() => props.onRegenerate(c)}
-              className="h-[26px] cursor-pointer rounded-full border border-border bg-card px-2.5 text-xs font-medium text-foreground hover:bg-background disabled:cursor-not-allowed disabled:opacity-60"
+              className="h-[1.625em] cursor-pointer rounded-full border border-border bg-card px-2.5 text-xs font-medium text-foreground hover:bg-background disabled:cursor-not-allowed disabled:opacity-60"
             >
               {c}
             </button>
@@ -249,20 +249,20 @@ export function DraftPane({ editorRef, ...props }: DraftPaneProps) {
             onChange={(e) => props.onInstructionChange(e.target.value)}
             disabled={!canAct}
             placeholder="Or tell the agent what to change, e.g. “offer a call to discuss weekly volumes”"
-            className="h-[34px] min-w-0 flex-1 rounded-lg border border-border bg-card px-3 text-[13px] text-foreground placeholder:text-faint focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30 focus-visible:outline-none"
+            className="h-[2.125em] min-w-0 flex-1 rounded-lg border border-border bg-card px-3 text-[0.8125rem] text-foreground placeholder:text-faint focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30 focus-visible:outline-none"
           />
-          <Button type="submit" variant="outline" size="sm" className="h-[34px] font-semibold" disabled={busy || !canAct}>
+          <Button type="submit" variant="outline" size="sm" className="h-[2.125em] font-semibold" disabled={busy || !canAct}>
             <RefreshCw className="size-3.5" strokeWidth={2} aria-hidden />
-            Regenerate <kbd className="font-sans text-[11px] font-medium text-faint">R</kbd>
+            Regenerate <kbd className="font-sans text-[0.6875rem] font-medium text-faint">R</kbd>
           </Button>
         </form>
       </div>
 
-      <div className="flex shrink-0 items-center gap-2 border-t border-border px-4 py-3">
+      <div className="flex shrink-0 flex-wrap items-center gap-2 border-t border-border px-4 py-3">
         {shadow ? (
           <>
             <Button size="lg" onClick={() => props.onRate(true)}>
-              <Check className="size-[15px]" strokeWidth={2.25} aria-hidden />
+              <Check className="size-[0.9375em]" strokeWidth={2.25} aria-hidden />
               Mark as good
             </Button>
             <Button variant="outline" size="lg" onClick={() => props.onRate(false)}>
@@ -273,9 +273,9 @@ export function DraftPane({ editorRef, ...props }: DraftPaneProps) {
         ) : (
           <>
             <Button size="lg" onClick={props.onSend} disabled={busy || !canAct}>
-              <Send className="size-[15px]" strokeWidth={2} aria-hidden />
+              <Send className="size-[0.9375em]" strokeWidth={2} aria-hidden />
               Send
-              <kbd className="rounded bg-white/20 px-[5px] py-px font-sans text-[11px] font-medium">⌘ ↵</kbd>
+              <kbd className="rounded bg-white/20 px-[0.3125em] py-[0.0625em] font-sans text-[0.6875rem] font-medium">⌘ ↵</kbd>
             </Button>
             <Button variant="outline" size="lg" onClick={props.onDiscard} disabled={!canAct}>
               Discard

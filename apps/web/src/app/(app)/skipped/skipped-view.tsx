@@ -12,7 +12,8 @@ import { showInfoToast } from "@/components/app/toasts"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
 
-const COLUMNS = "24px 220px minmax(0, 1fr) 280px 64px 290px"
+const LABELS = ["Select", "Sender", "Subject", "Reason", "Time", "Actions"]
+const COLUMNS = "1.5rem 13.75rem minmax(0, 1fr) 17.5rem 4rem 18.125rem"
 const groups = ["All reasons", "Bulk mail headers", "Newsletter", "Auto-reply", "Blocklist", "Delivery failure"] as const
 
 const ruleHref = (r: SkippedItem) => `/rules?new=allow&value=${encodeURIComponent(r.sender.split("@")[1] ?? r.sender)}`
@@ -39,16 +40,16 @@ export function SkippedView() {
             {g}
           </ToggleChip>
         ))}
-        <span className="ml-auto text-[13px] text-muted-foreground">Today · {items.length} skipped</span>
+        <span className="ml-auto text-[0.8125rem] text-muted-foreground">Today · {items.length} skipped</span>
       </div>
 
       {selected.size > 0 && (
-        <div className="flex items-center gap-2.5 rounded-[10px] bg-inverse px-3 py-2 text-sm text-inverse-foreground">
+        <div className="flex flex-wrap items-center gap-2.5 rounded-[0.625em] bg-inverse px-3 py-2 text-sm text-inverse-foreground">
           <span className="font-semibold">{selected.size} selected</span>
-          <span aria-hidden className="h-[18px] w-px bg-inverse-foreground/25" />
+          <span aria-hidden className="h-[1.125em] w-[0.0625em] bg-inverse-foreground/25" />
           <Button
             size="sm"
-            className="bg-[#3BB5AC] text-[#04201E] hover:bg-[#3BB5AC]/90 dark:bg-primary dark:text-primary-foreground"
+            className="bg-[#6EA8F5] text-[#04203F] hover:bg-[#6EA8F5]/90 dark:bg-primary dark:text-primary-foreground"
             onClick={() => rescue([...selected])}
           >
             This needs a reply
@@ -56,7 +57,7 @@ export function SkippedView() {
           {firstSelected && (
             <Link
               href={ruleHref(firstSelected)}
-              className="inline-flex h-[30px] items-center rounded-[7px] border border-inverse-foreground/30 px-3 text-[13px] font-semibold"
+              className="inline-flex h-[1.875em] items-center rounded-[0.4375em] border border-inverse-foreground/30 px-3 text-[0.8125rem] font-semibold"
             >
               Create rule from this
             </Link>
@@ -64,26 +65,19 @@ export function SkippedView() {
           <button
             type="button"
             onClick={() => setSelected(new Set())}
-            className="ml-auto h-[30px] cursor-pointer px-2.5 text-[13px]"
+            className="ml-auto h-[1.875em] cursor-pointer px-2.5 text-[0.8125rem]"
           >
             Clear
           </button>
         </div>
       )}
 
-      <GridTable minWidth={980}>
-        <GridHead columns={COLUMNS} className="gap-3.5">
-          <span><span className="sr-only">Select</span></span>
-          <span>Sender</span>
-          <span>Subject</span>
-          <span>Reason</span>
-          <span>Time</span>
-          <span>Actions</span>
-        </GridHead>
+      <GridTable wide>
+        <GridHead columns={COLUMNS} labels={LABELS} className="gap-3.5" />
         {rows.map((r) => {
           const sel = selected.has(r.id)
           return (
-            <GridRow key={r.id} columns={COLUMNS} className={cn("gap-3.5", sel && "bg-row-selected")}>
+            <GridRow labels={LABELS} key={r.id} columns={COLUMNS} className={cn("gap-3.5", sel && "bg-row-selected")}>
               <Checkbox
                 checked={sel}
                 aria-label={`Select ${r.subject}`}
@@ -99,9 +93,9 @@ export function SkippedView() {
               <span className="truncate text-sm">{r.sender}</span>
               <span className="flex min-w-0 flex-col">
                 <span className="truncate text-sm font-medium">{r.subject}</span>
-                <span className="truncate text-[13px] text-muted-foreground">{r.preview}</span>
+                <span className="truncate text-[0.8125rem] text-muted-foreground">{r.preview}</span>
               </span>
-              <span className="inline-flex min-w-0 items-center gap-1.5 text-[13px] text-foreground/85">
+              <span className="inline-flex min-w-0 items-center gap-1.5 text-[0.8125rem] text-foreground/85">
                 {r.kind === "Rule" ? (
                   <List className="size-3.5 shrink-0 text-muted-foreground" strokeWidth={2} aria-hidden />
                 ) : (
@@ -110,7 +104,7 @@ export function SkippedView() {
                 <span className="shrink-0 text-faint">{r.kind}</span>
                 <span className="truncate font-medium">{r.reason}</span>
               </span>
-              <span className="text-[13px] text-muted-foreground">{r.time}</span>
+              <span className="text-[0.8125rem] text-muted-foreground">{r.time}</span>
               <span className="flex gap-1.5">
                 <Button variant="outline" size="sm" className="px-2.5" onClick={() => rescue([r.id])}>
                   This needs a reply

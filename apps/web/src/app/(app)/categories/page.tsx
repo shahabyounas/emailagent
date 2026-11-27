@@ -11,7 +11,7 @@ export default function CategoriesPage() {
     <PageBody>
       <PageHeader
         title="Categories"
-        description="Found by analysing past emails. Choose what the agent does for each. Below the minimum confidence, emails go to Needs a look."
+        description="Found by analyzing past emails. Choose what the agent does for each. Below the minimum confidence, emails go to Needs a look."
       />
       <CategoriesView />
       <Footnote>

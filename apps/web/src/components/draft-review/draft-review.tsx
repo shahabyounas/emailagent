@@ -57,6 +57,7 @@ export function DraftReview({
   const [note, setNote] = useState("")
   const [instruction, setInstruction] = useState("")
   const [attachments, setAttachments] = useState(draft.attachments)
+  const [mobilePane, setMobilePane] = useState("draft")
   const [whyCollapsed, setWhyCollapsed] = useState(false)
 
   const queueItem = queueItems.find((q) => q.id === draft.id)
@@ -164,9 +165,9 @@ export function DraftReview({
   const hasBanners = showRedBanner || showStale || handling || shadow
 
   return (
-    <div className="flex h-[calc(100vh-3.5rem)] min-h-[640px] flex-col">
+    <div className="review-page flex h-[calc(100vh-3.5rem)] min-h-[40em] flex-col">
       {/* Draft header */}
-      <div className="flex h-14 shrink-0 items-center gap-3 border-b border-border bg-card px-5">
+      <div className="review-heading flex h-14 shrink-0 items-center gap-3 border-b border-border bg-card px-5">
         <Link
           href="/queue"
           className={buttonVariants({
@@ -178,15 +179,15 @@ export function DraftReview({
           <ArrowLeft className="size-4" strokeWidth={2} aria-hidden />
           Queue
         </Link>
-        <span aria-hidden className="h-5 w-px shrink-0 bg-border" />
+        <span aria-hidden className="h-5 w-[0.0625em] shrink-0 bg-border" />
         <div className="flex min-w-0 flex-1 flex-col">
-          <h1 className="truncate text-[15px] leading-5 font-semibold">{draft.subject}</h1>
-          <div className="flex min-w-0 items-center gap-2 text-xs whitespace-nowrap text-muted-foreground">
+          <h1 className="truncate text-[0.9375rem] leading-5 font-semibold">{draft.subject}</h1>
+          <div className="flex min-w-0 flex-wrap items-center gap-2 text-xs text-muted-foreground">
             <span className="font-medium text-foreground">{draft.customer}</span>
             <span aria-hidden>·</span>
-            <CategoryChip className="h-5 rounded-[5px] px-[7px]">{draft.category}</CategoryChip>
+            <CategoryChip className="h-5 rounded-[0.3125em] px-[0.4375em]">{draft.category}</CategoryChip>
             <span className="inline-flex items-center gap-1">
-              <UrgencyIcon urgency={draft.urgency} className="size-[13px] text-current" />
+              <UrgencyIcon urgency={draft.urgency} className="size-[0.8125em] text-current" />
               {urgencyLabel(draft.urgency)}
             </span>
             <span aria-hidden>·</span>
@@ -194,8 +195,8 @@ export function DraftReview({
           </div>
         </div>
         {handling && (
-          <span className="inline-flex shrink-0 items-center gap-2 text-[13px] text-muted-foreground">
-            <InitialsAvatar initials="AK" ring className="size-[26px] border-0" />
+          <span className="inline-flex shrink-0 items-center gap-2 text-[0.8125rem] text-muted-foreground">
+            <InitialsAvatar initials="AK" ring className="size-[1.625em] border-0" />
             Amira is handling this
           </span>
         )}
@@ -239,7 +240,7 @@ export function DraftReview({
       {hasBanners && (
         <div className="flex shrink-0 flex-col gap-2 px-5 pt-3">
           {showRedBanner && draft.redBanner && (
-            <Banner tone="red" role="alert" icon={<OctagonAlert className="size-[18px] shrink-0" strokeWidth={2} aria-hidden />}>
+            <Banner tone="red" role="alert" icon={<OctagonAlert className="size-[1.125em] shrink-0" strokeWidth={2} aria-hidden />}>
               <span className="min-w-0 flex-1">
                 <strong>{draft.redBanner.title}</strong> {draft.redBanner.text}
               </span>
@@ -268,7 +269,7 @@ export function DraftReview({
             </Banner>
           )}
           {showStale && (
-            <Banner tone="amber" role="status" icon={<Clock className="size-[18px] shrink-0" strokeWidth={2} aria-hidden />}>
+            <Banner tone="amber" role="status" icon={<Clock className="size-[1.125em] shrink-0" strokeWidth={2} aria-hidden />}>
               <span className="min-w-0 flex-1">
                 <strong>Out of date.</strong> {draft.customer} wrote again 2 minutes ago. The new message is at the
                 bottom of the thread.
@@ -295,7 +296,7 @@ export function DraftReview({
             </Banner>
           )}
           {handling && (
-            <Banner tone="neutral" role="status" icon={<InitialsAvatar initials="AK" className="size-6 text-[10px]" />}>
+            <Banner tone="neutral" role="status" icon={<InitialsAvatar initials="AK" className="size-6 text-[0.625rem]" />}>
               <span className="min-w-0 flex-1">
                 <strong>Amira opened this 3 minutes ago.</strong>{" "}
                 <span className="text-muted-foreground">
@@ -311,7 +312,7 @@ export function DraftReview({
             </Banner>
           )}
           {shadow && (
-            <Banner tone="shadow" role="status" icon={<Eye className="size-[18px] shrink-0" strokeWidth={2} aria-hidden />}>
+            <Banner tone="shadow" role="status" icon={<Eye className="size-[1.125em] shrink-0" strokeWidth={2} aria-hidden />}>
               <span className="flex-1">
                 <strong>Shadow mode: this draft is not in Outlook yet.</strong>{" "}
                 <span className="text-muted-foreground">
@@ -324,14 +325,20 @@ export function DraftReview({
         </div>
       )}
 
+      <div className="review-picker" role="group" aria-label="Review panels">
+        {Object.entries({ thread: "Thread", draft: "Reply draft", why: "Sources" }).map(([id, label]) => (
+          <button type="button" key={id} aria-controls={id} aria-pressed={mobilePane === id}
+            onClick={() => { setMobilePane(id); if (id === "why") whyRef.current?.expand() }}>{label}</button>
+        ))}
+      </div>
       {/* Three resizable panes: thread 35 / draft 40 / why 25 */}
-      <div className="min-h-0 flex-1 px-5 pt-3 pb-4">
+      <div className="review-panes min-h-0 flex-1 px-5 pt-3 pb-4" data-pane={mobilePane}>
         <ResizablePanelGroup orientation="horizontal" className="h-full">
-          <ResizablePanel id="thread" defaultSize="35" minSize="22">
+          <ResizablePanel id="thread" defaultSize="35%" minSize="22%">
             <ThreadPane messages={thread} />
           </ResizablePanel>
           <PaneHandle />
-          <ResizablePanel id="draft" defaultSize="40" minSize="30">
+          <ResizablePanel id="draft" defaultSize="40%" minSize="30%">
             <DraftPane
               draft={draft}
               version={version}
@@ -371,11 +378,11 @@ export function DraftReview({
           <ResizablePanel
             id="why"
             panelRef={whyRef}
-            defaultSize="25"
-            minSize="18"
+            defaultSize="25%"
+            minSize="18%"
             collapsible
-            collapsedSize={44}
-            onResize={(size) => setWhyCollapsed(size.inPixels <= 46)}
+            collapsedSize="2.75rem"
+            onResize={() => setWhyCollapsed(whyRef.current?.isCollapsed() ?? false)}
           >
             {whyCollapsed ? (
               <WhyRail flagCount={generating ? 0 : version.flags.length} onExpand={toggleWhy} />
@@ -418,7 +425,7 @@ export function DraftReview({
 
 function PaneHandle() {
   return (
-    <ResizableHandle className="w-3 bg-transparent before:absolute before:inset-y-6 before:left-1/2 before:w-px before:-translate-x-1/2 hover:before:bg-border-strong focus-visible:ring-0 focus-visible:before:bg-ring" />
+    <ResizableHandle className="w-3 bg-transparent before:absolute before:inset-y-6 before:left-1/2 before:w-[0.0625em] before:-translate-x-1/2 hover:before:bg-border-strong focus-visible:ring-0 focus-visible:before:bg-ring" />
   )
 }
 
@@ -437,7 +444,7 @@ function Banner({
     <div
       role={role}
       className={cn(
-        "flex items-center gap-3 rounded-[10px] border px-3.5 py-2.5 text-sm",
+        "review-banner flex items-center gap-3 rounded-[0.625em] border px-3.5 py-2.5 text-sm",
         tone === "red" && "border-red-border bg-red-bg text-red",
         tone === "amber" && "border-amber-border bg-amber-bg text-amber",
         tone === "neutral" && "border-border bg-subtle text-foreground",

@@ -49,7 +49,7 @@ export default async function AgentTracePage({ params }: PageProps<"/audit/[draf
     <PageBody className="pt-5">
       <Link
         href="/audit"
-        className="inline-flex items-center gap-1.5 self-start text-[13px] font-medium text-muted-foreground hover:text-foreground"
+        className="inline-flex items-center gap-1.5 self-start text-[0.8125rem] font-medium text-muted-foreground hover:text-foreground"
       >
         <ArrowLeft className="size-4" strokeWidth={2} aria-hidden />
         Audit log
@@ -57,18 +57,18 @@ export default async function AgentTracePage({ params }: PageProps<"/audit/[draf
       <div className="flex flex-wrap items-end gap-4">
         <div className="flex flex-col gap-1">
           <h1 className="text-xl leading-7 font-semibold">Agent trace · {trace.subject}</h1>
-          <span className="text-[13px] text-muted-foreground">
+          <span className="text-[0.8125rem] text-muted-foreground">
             {trace.customer} · <span className="font-mono text-xs">{trace.mailbox}</span> · draft{" "}
             <span className="font-mono text-xs">{trace.draftRef}</span> · {trace.date}
           </span>
         </div>
-        <span className="ml-auto inline-flex h-[26px] items-center gap-1.5 rounded-full border border-green-border bg-green-bg px-2.5 text-xs font-semibold text-green">
+        <span className="ml-auto inline-flex h-[1.625em] items-center gap-1.5 rounded-full border border-green-border bg-green-bg px-2.5 text-xs font-semibold text-green">
           <Send className="size-3" strokeWidth={2.5} aria-hidden />
           {trace.outcome}
         </span>
       </div>
 
-      <div className="grid grid-cols-[minmax(0,1fr)_320px] items-start gap-4">
+      <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_20em] items-start gap-4">
         <Panel aria-label="Timeline" className="py-2">
           <ol>
             {trace.events.map((e, i) => {
@@ -76,7 +76,7 @@ export default async function AgentTracePage({ params }: PageProps<"/audit/[draf
               return (
                 <li
                   key={i}
-                  className="grid grid-cols-[76px_28px_minmax(0,1fr)_64px] items-start gap-3 border-b border-divider px-5 py-2.5"
+                  className="trace-event grid grid-cols-[4.75em_1.75em_minmax(0,1fr)_4em] items-start gap-3 border-b border-divider px-5 py-2.5"
                 >
                   <span className="pt-1 font-mono text-xs text-muted-foreground">{e.time}</span>
                   <span
@@ -89,14 +89,14 @@ export default async function AgentTracePage({ params }: PageProps<"/audit/[draf
                   >
                     <Icon className="size-3.5" strokeWidth={2} aria-hidden />
                   </span>
-                  <span className="flex min-w-0 flex-col gap-[3px] pt-[3px]">
+                  <span className="flex min-w-0 flex-col gap-[0.1875em] pt-[0.1875em]">
                     <span className="text-sm font-semibold">{e.title}</span>
                     {e.code && (
                       <code className="max-w-full self-start truncate rounded-md bg-subtle px-2 py-1 font-mono text-xs text-foreground/85">
                         {e.code}
                       </code>
                     )}
-                    <span className="text-[13px] leading-[18px] text-muted-foreground">{e.detail}</span>
+                    <span className="text-[0.8125rem] leading-[1.125rem] text-muted-foreground">{e.detail}</span>
                   </span>
                   <span className="pt-1 text-right text-xs text-faint">{e.duration}</span>
                 </li>
@@ -116,7 +116,7 @@ export default async function AgentTracePage({ params }: PageProps<"/audit/[draf
         <aside className="flex flex-col gap-3">
           <Panel className="flex flex-col gap-2.5 p-4">
             <h2 className="text-sm font-semibold">Summary</h2>
-            <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1.5 text-[13px]">
+            <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1.5 text-[0.8125rem]">
               {trace.summary.map(([k, v, good]) => (
                 <div key={k} className="contents">
                   <dt className="text-faint">{k}</dt>
@@ -127,12 +127,12 @@ export default async function AgentTracePage({ params }: PageProps<"/audit/[draf
           </Panel>
           <Panel className="flex flex-col gap-2.5 p-4">
             <h2 className="text-sm font-semibold">Data used</h2>
-            <ul className="list-disc pl-[18px] text-[13px] leading-5 text-foreground/85">
+            <ul className="list-disc pl-[1.125em] text-[0.8125rem] leading-5 text-foreground/85">
               {trace.dataUsed.map((d) => (
                 <li key={d}>{d}</li>
               ))}
             </ul>
-            <Link href={`/queue/${trace.draftId}`} className="text-[13px] font-semibold text-accent-foreground hover:underline">
+            <Link href={`/queue/${trace.draftId}`} className="text-[0.8125rem] font-semibold text-accent-foreground hover:underline">
               Open the draft →
             </Link>
           </Panel>

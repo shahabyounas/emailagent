@@ -11,7 +11,7 @@ import { drafts } from "@/lib/sample-data/drafts"
 import { queueCategories, queueItems, queueMailboxes, workCounts } from "@/lib/sample-data/queue"
 import type { QueueItem } from "@/lib/types"
 import { FilterChip } from "@/components/app/controls"
-import { GridHead, GridTable } from "@/components/app/grid-table"
+import { GridCells, GridHead, GridTable } from "@/components/app/grid-table"
 import { InitialsAvatar } from "@/components/app/initials-avatar"
 import { Kbd } from "@/components/app/kbd"
 import { PageBody } from "@/components/app/page"
@@ -28,7 +28,8 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 
 export type QueueVariant = "ready" | "empty" | "loading" | "preparing"
 
-const COLUMNS = "24px 176px minmax(0, 1fr) 136px 156px 84px 52px 32px 104px"
+const LABELS = ["Urgency", "Sender · customer", "Subject", "Category", "Flags", "Mailbox", "Age", "Handled by", "Status"]
+const COLUMNS = "1.5rem 11rem minmax(0, 1fr) 8.5rem 9.75rem 5.25rem 3.25rem 2rem 6.5rem"
 
 const filterOptions = {
   mailbox: ["All my mailboxes", ...queueMailboxes],
@@ -71,6 +72,8 @@ export function QueueScreen({ variant }: { variant: QueueVariant }) {
   const router = useRouter()
   const [filters, setFilters] = useState<Filters>(initialFilters)
   const [selected, setSelected] = useState(queueItems[0].id)
+  const [filtersOpen, setFiltersOpen] = useState(false)
+  const activeFilterCount = (Object.keys(filters) as (keyof Filters)[]).filter(key => filters[key] !== initialFilters[key]).length
   const [preview, setPreview] = useState(false)
   const rowRefs = useRef(new Map<string, HTMLAnchorElement>())
 
@@ -111,11 +114,17 @@ export function QueueScreen({ variant }: { variant: QueueVariant }) {
       <div className="flex flex-wrap items-center gap-3">
         <h1 className="text-xl leading-7 font-semibold">Queue</h1>
         <span className="text-sm text-muted-foreground">{countLabel}</span>
-        <span className="inline-flex items-center gap-1.5 text-[13px] text-faint">
+        <span className="inline-flex items-center gap-1.5 text-[0.8125rem] text-faint">
           <RefreshCw className="size-3.5" strokeWidth={2} aria-hidden />
           Refreshed just now
         </span>
         <div className="flex-1" />
+        {(variant === "ready" || variant === "loading") && (
+          <Button className="filter-toggle" variant="outline" size="md" aria-expanded={filtersOpen}
+            aria-controls="queue-filters" onClick={() => setFiltersOpen(!filtersOpen)}>
+            Filters{activeFilterCount > 0 && ` (${activeFilterCount})`}
+          </Button>
+        )}
         <Button
           variant="outline"
           size="md"
@@ -129,7 +138,7 @@ export function QueueScreen({ variant }: { variant: QueueVariant }) {
       </div>
 
       {(variant === "ready" || variant === "loading") && (
-        <div role="toolbar" aria-label="Filters" className="flex flex-wrap items-center gap-2">
+        <div id="queue-filters" data-open={filtersOpen} role="toolbar" aria-label="Filters" className="flex flex-wrap items-center gap-2">
           <FilterChip label="Mailbox" value={filters.mailbox} options={filterOptions.mailbox} onChange={set("mailbox")} />
           <FilterChip label="Category" value={filters.category} options={filterOptions.category} onChange={set("category")} />
           <FilterChip label="Urgency" value={filters.urgency} options={filterOptions.urgency} onChange={set("urgency")} />
@@ -144,19 +153,9 @@ export function QueueScreen({ variant }: { variant: QueueVariant }) {
       )}
 
       {variant === "ready" && (
-        <div className={cn("grid gap-4", preview && "grid-cols-[minmax(0,1.6fr)_minmax(320px,1fr)]")}>
-          <GridTable minWidth={940}>
-            <GridHead columns={COLUMNS}>
-              <span><span className="sr-only">Urgency</span></span>
-              <span>Sender · customer</span>
-              <span>Subject</span>
-              <span>Category</span>
-              <span>Flags</span>
-              <span>Mailbox</span>
-              <span>Age</span>
-              <span><span className="sr-only">Handled by</span></span>
-              <span>Status</span>
-            </GridHead>
+        <div className={cn("grid gap-4", preview && "grid-cols-1 xl:grid-cols-[minmax(0,1.6fr)_minmax(20em,1fr)]")}>
+          <GridTable wide className="queue-list">
+            <GridHead columns={COLUMNS} labels={LABELS} />
             {rows.map((r) => (
               <QueueRow
                 key={r.id}
@@ -219,65 +218,68 @@ function QueueRow({
       ref={ref}
       href={`/queue/${r.id}`}
       role="row"
+      data-handled={Boolean(r.handler)}
       onFocus={onFocus}
       aria-label={`${r.subject}, from ${r.sender}, ${statusLabel(r.status)}`}
-      style={{ gridTemplateColumns: COLUMNS }}
+      style={{ "--columns": COLUMNS } as React.CSSProperties}
       className={cn(
         "grid min-h-14 items-center gap-3 border-b border-border px-4 text-foreground outline-none last:border-b-0 hover:bg-row-selected/60",
         selected && "bg-row-selected outline-2 -outline-offset-2 outline-primary hover:bg-row-selected"
       )}
     >
-      <UrgencyIcon urgency={r.urgency} />
-      <span className="flex min-w-0 flex-col">
-        <span className={cn("truncate text-sm", strong ? "font-semibold" : "font-medium")}>{r.sender}</span>
-        <span className={cn("truncate text-[13px]", r.unknownSender ? "text-amber" : "text-muted-foreground")}>
-          {r.customer}
+      <GridCells labels={LABELS}>
+        <UrgencyIcon urgency={r.urgency} />
+        <span className="flex min-w-0 flex-col">
+          <span className={cn("truncate text-sm", strong ? "font-semibold" : "font-medium")}>{r.sender}</span>
+          <span className={cn("truncate text-[0.8125rem]", r.unknownSender ? "text-amber" : "text-muted-foreground")}>
+            {r.customer}
+          </span>
         </span>
-      </span>
-      <span className="flex min-w-0 flex-col">
-        <span className={cn("truncate text-sm", strong ? "font-semibold" : "font-medium")}>{r.subject}</span>
-        <span className="truncate text-[13px] text-muted-foreground">{r.preview}</span>
-      </span>
-      <CategoryChip className="justify-self-start">{r.category}</CategoryChip>
-      <span className="flex min-w-0 items-center gap-1">
-        {first ? (
-          <FlagBadge kind={first.kind} label={first.label} />
-        ) : (
-          <span className="text-[13px] text-faint">—</span>
-        )}
-        {more.length > 0 && (
-          <Tooltip>
-            <TooltipTrigger
-              render={
-                <span
-                  className={cn(
-                    "inline-flex h-6 shrink-0 items-center rounded-md border px-1.5 text-xs font-semibold",
-                    more[0].kind === "red"
-                      ? "border-red-border bg-red-bg text-red"
-                      : "border-amber-border bg-amber-bg text-amber"
-                  )}
-                />
-              }
-            >
-              +{more.length}
-            </TooltipTrigger>
-            <TooltipContent>{more.map((m) => m.label).join(", ")}</TooltipContent>
-          </Tooltip>
-        )}
-      </span>
-      <MailboxLabel mailbox={r.mailbox} className="truncate text-[13px] text-muted-foreground" />
-      <span className="text-[13px] whitespace-nowrap text-muted-foreground">{r.age}</span>
-      <span className="flex justify-center">
-        {r.handler && (
-          <InitialsAvatar
-            initials={r.handler.initials}
-            ring
-            className="size-[26px]"
-            label={`${r.handler.name} is handling this`}
-          />
-        )}
-      </span>
-      <StatusPill status={r.status} />
+        <span className="flex min-w-0 flex-col">
+          <span className={cn("truncate text-sm", strong ? "font-semibold" : "font-medium")}>{r.subject}</span>
+          <span className="truncate text-[0.8125rem] text-muted-foreground">{r.preview}</span>
+        </span>
+        <CategoryChip className="justify-self-start">{r.category}</CategoryChip>
+        <span className="flex min-w-0 items-center gap-1">
+          {first ? (
+            <FlagBadge kind={first.kind} label={first.label} />
+          ) : (
+            <span className="text-[0.8125rem] text-faint">—</span>
+          )}
+          {more.length > 0 && (
+            <Tooltip>
+              <TooltipTrigger
+                render={
+                  <span
+                    className={cn(
+                      "inline-flex h-6 shrink-0 items-center rounded-md border px-1.5 text-xs font-semibold",
+                      more[0].kind === "red"
+                        ? "border-red-border bg-red-bg text-red"
+                        : "border-amber-border bg-amber-bg text-amber"
+                    )}
+                  />
+                }
+              >
+                +{more.length}
+              </TooltipTrigger>
+              <TooltipContent>{more.map((m) => m.label).join(", ")}</TooltipContent>
+            </Tooltip>
+          )}
+        </span>
+        <MailboxLabel mailbox={r.mailbox} className="truncate text-[0.8125rem] text-muted-foreground" />
+        <span className="text-[0.8125rem] whitespace-nowrap text-muted-foreground">{r.age}</span>
+        <span className="flex justify-center">
+          {r.handler && (
+            <InitialsAvatar
+              initials={r.handler.initials}
+              ring
+              className="size-[1.625em]"
+              label={`${r.handler.name} is handling this`}
+            />
+          )}
+        </span>
+        <StatusPill status={r.status} />
+      </GridCells>
     </Link>
   )
 }
@@ -287,7 +289,7 @@ function QueuePreview({ item }: { item: QueueItem }) {
   return (
     <aside
       aria-label="Preview"
-      className="flex min-h-0 flex-col self-start overflow-hidden rounded-xl border border-border bg-card"
+      className="order-first xl:order-last flex min-h-0 flex-col self-start overflow-hidden rounded-xl border border-border bg-card"
     >
       <div className="flex flex-col gap-1 border-b border-border px-4 py-3">
         <h2 className="text-sm font-semibold">{item.subject}</h2>
@@ -295,7 +297,7 @@ function QueuePreview({ item }: { item: QueueItem }) {
           {item.customer} · <MailboxLabel mailbox={item.mailbox} />
         </span>
       </div>
-      <div className="flex flex-col gap-3 px-4 py-3 text-[13px] leading-5">
+      <div className="flex flex-col gap-3 px-4 py-3 text-[0.8125rem] leading-5">
         {draft?.initial.paragraphs.length ? (
           draft.initial.paragraphs.slice(0, 3).map((para, i) => (
             <p key={i} className="whitespace-pre-line">
@@ -328,9 +330,9 @@ export function QueueSkeleton() {
     ["60%", "72%"],
     ["72%", "58%"],
   ]
-  const cols = "24px 176px minmax(0, 1fr) 136px 156px 84px 52px 104px"
+  const cols = "1.5rem 11rem minmax(0, 1fr) 8.5rem 9.75rem 5.25rem 3.25rem 6.5rem"
   return (
-    <div aria-busy="true" aria-label="Loading drafts" className="overflow-hidden rounded-xl border border-border bg-card">
+    <div aria-busy="true" aria-label="Loading drafts" className="queue-skeleton overflow-hidden rounded-xl border border-border bg-card">
       <div className="h-9 border-b border-border" />
       {widths.map(([a, b], i) => (
         <div
@@ -348,10 +350,10 @@ export function QueueSkeleton() {
             <span className="h-2 w-4/5 rounded-full bg-skeleton" />
           </span>
           <span className="h-5 w-24 rounded-md bg-skeleton" />
-          <span className="h-5 w-[110px] rounded-md bg-skeleton" />
+          <span className="h-5 w-[6.875em] rounded-md bg-skeleton" />
           <span className="h-2.5 w-12 rounded-full bg-skeleton" />
           <span className="h-2.5 w-9 rounded-full bg-skeleton" />
-          <span className="h-5 w-[70px] rounded-full bg-skeleton" />
+          <span className="h-5 w-[4.375em] rounded-full bg-skeleton" />
         </div>
       ))}
     </div>
@@ -360,10 +362,10 @@ export function QueueSkeleton() {
 
 function AllCaughtUp() {
   return (
-    <div className="flex min-h-[520px] flex-1 items-center justify-center">
-      <div className="flex max-w-[420px] flex-col items-center gap-3 text-center">
+    <div className="flex min-h-[32.5em] flex-1 items-center justify-center">
+      <div className="flex max-w-[26.25em] flex-col items-center gap-3 text-center">
         <div className="flex size-14 items-center justify-center rounded-full bg-accent text-accent-foreground">
-          <Inbox className="size-[26px]" strokeWidth={1.75} aria-hidden />
+          <Inbox className="size-[1.625em]" strokeWidth={1.75} aria-hidden />
         </div>
         <h2 className="text-xl leading-7 font-semibold">All caught up</h2>
         <p className="text-sm text-muted-foreground">
@@ -372,11 +374,11 @@ function AllCaughtUp() {
         <div className="mt-2 flex gap-2">
           <Link href="/needs-a-look" className={buttonVariants({ variant: "outline", className: "gap-2" })}>
             Needs a look
-            <span className="rounded-full bg-subtle px-[7px] text-xs font-semibold">{workCounts.needsALook}</span>
+            <span className="rounded-full bg-subtle px-[0.4375em] text-xs font-semibold">{workCounts.needsALook}</span>
           </Link>
           <Link href="/skipped" className={buttonVariants({ variant: "outline", className: "gap-2" })}>
             Skipped today
-            <span className="rounded-full bg-subtle px-[7px] text-xs font-semibold">{workCounts.skippedToday}</span>
+            <span className="rounded-full bg-subtle px-[0.4375em] text-xs font-semibold">{workCounts.skippedToday}</span>
           </Link>
         </div>
       </div>
@@ -386,10 +388,10 @@ function AllCaughtUp() {
 
 function InboxPreparing() {
   return (
-    <div className="flex min-h-[520px] flex-1 items-center justify-center">
-      <div className="flex w-[480px] max-w-full flex-col gap-[18px] rounded-xl border border-border bg-card p-7">
+    <div className="flex min-h-[32.5em] flex-1 items-center justify-center">
+      <div className="flex w-[30em] max-w-full flex-col gap-[1.125em] rounded-xl border border-border bg-card p-7">
         <div className="flex flex-col gap-1.5">
-          <h2 className="text-lg leading-[26px] font-semibold">Your inbox is being prepared</h2>
+          <h2 className="text-lg leading-[1.625rem] font-semibold">Your inbox is being prepared</h2>
           <p className="text-sm text-muted-foreground">
             First drafts usually appear within a few minutes. You can leave this page open or come back later.
           </p>
@@ -399,23 +401,23 @@ function InboxPreparing() {
         </div>
         <ol className="flex flex-col gap-3 text-sm">
           <li className="flex items-center gap-2.5">
-            <CircleCheck className="size-[18px] text-green" strokeWidth={2} aria-hidden />
+            <CircleCheck className="size-[1.125em] text-green" strokeWidth={2} aria-hidden />
             <span>
-              Mailbox connected — <span className="font-mono text-[13px]">daniel.osei@</span>
+              Mailbox connected — <span className="font-mono text-[0.8125rem]">daniel.osei@</span>
             </span>
             <span className="ml-auto text-xs font-semibold text-green">Done</span>
           </li>
           <li className="flex items-center gap-2.5">
-            <Loader2 className="size-[18px] animate-spin text-primary" strokeWidth={2} aria-hidden />
+            <Loader2 className="size-[1.125em] animate-spin text-primary" strokeWidth={2} aria-hidden />
             <span>Reading the last 30 days of email</span>
             <span className="ml-auto text-xs text-muted-foreground">In progress</span>
           </li>
           <li className="flex items-center gap-2.5 text-faint">
-            <span aria-hidden className="size-[18px] rounded-full border-2 border-current" />
+            <span aria-hidden className="size-[1.125em] rounded-full border-2 border-current" />
             <span>Writing first drafts for emails that need a reply</span>
           </li>
         </ol>
-        <p className="text-[13px] text-faint">
+        <p className="text-[0.8125rem] text-faint">
           Nothing is ever sent without you. Drafts also appear in your Outlook threads.
         </p>
       </div>

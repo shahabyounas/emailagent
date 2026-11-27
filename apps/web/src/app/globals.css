@@ -6,7 +6,7 @@
 
 /*
  * Email Agent design tokens (design direction v1).
- * Neutral base, one deep-teal accent. Colour is reserved for meaning:
+ * SEPATRA brand: warm cream base, navy ink, one SEPATRA-blue accent. Colour is reserved for meaning:
  * red = must check before sending / errors, amber = worth checking,
  * green = success only.
  */
@@ -84,65 +84,65 @@
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
 
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 8px;
-  --radius-xl: 12px;
-  --radius-2xl: 14px;
-  --radius-3xl: 16px;
-  --radius-4xl: 9999px;
+  --radius-sm: 0.25em;
+  --radius-md: 0.375em;
+  --radius-lg: 0.5em;
+  --radius-xl: 0.75em;
+  --radius-2xl: 0.875em;
+  --radius-3xl: 1em;
+  --radius-4xl: 624.938em;
 }
 
 :root {
   --radius: 0.5rem;
 
-  --background: #f6f7f7; /* Canvas */
-  --foreground: #0f1a1c; /* Ink */
+  --background: #faf8f5; /* Cream */
+  --foreground: #0f1f29; /* Navy ink */
   --card: #ffffff;
-  --card-foreground: #0f1a1c;
+  --card-foreground: #0f1f29;
   --popover: #ffffff;
-  --popover-foreground: #0f1a1c;
-  --primary: #0f6e6e; /* Teal 700 */
+  --popover-foreground: #0f1f29;
+  --primary: #044095; /* SEPATRA blue */
   --primary-foreground: #ffffff;
-  --secondary: #f3f5f5;
-  --secondary-foreground: #0f1a1c;
-  --muted: #f3f5f5;
-  --muted-foreground: #56636a;
-  --accent: #e6f2f1; /* Teal 50 */
-  --accent-foreground: #0b5e5e;
+  --secondary: #f2efe9;
+  --secondary-foreground: #0f1f29;
+  --muted: #f2efe9;
+  --muted-foreground: #55606a;
+  --accent: #e8eef8; /* Blue 50 */
+  --accent-foreground: #04357a;
   --destructive: #b42318;
-  --border: #e3e6e6;
-  --input: #e3e6e6;
-  --ring: #0f6e6e;
+  --border: #e4dfd6;
+  --input: #e4dfd6;
+  --ring: #044095;
 
-  --subtle: #f3f5f5;
-  --faint: #66727a;
-  --divider: #eef0f0;
-  --border-strong: #aeb8bb;
-  --accent-border: #b9d9d6;
-  --accent-border-strong: #8cc2bc;
-  --row-selected: #eef6f5;
-  --ai-strip: #f3f8f7;
-  --skeleton: #e9ecec;
-  --avatar: #dce9e7;
-  --avatar-foreground: #0b5e5e;
-  --overlay: rgb(15 26 28 / 0.45);
-  --inverse: #0f1a1c;
+  --subtle: #f2efe9;
+  --faint: #5f6a73;
+  --divider: #eeeae3;
+  --border-strong: #b3aca0;
+  --accent-border: #b8cae6;
+  --accent-border-strong: #8aa8d6;
+  --row-selected: #eef3fa;
+  --ai-strip: #f4f7fc;
+  --skeleton: #ece8e1;
+  --avatar: #dce5f3;
+  --avatar-foreground: #04357a;
+  --overlay: rgb(15 31 41 / 0.45);
+  --inverse: #0f1f29;
   --inverse-foreground: #ffffff;
   --thread-new: #fffbf0;
-  --thread-outgoing: #f6f7f7;
-  --chart-baseline: #cbd2d3;
+  --thread-outgoing: #faf8f5;
+  --chart-baseline: #cfc9be;
 
-  --sidebar: #f0f2f2;
-  --sidebar-foreground: #0f1a1c;
-  --sidebar-primary: #0f6e6e;
+  --sidebar: #f2efe9;
+  --sidebar-foreground: #0f1f29;
+  --sidebar-primary: #044095;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #dcebe9;
-  --sidebar-accent-foreground: #0b5e5e;
-  --sidebar-border: #e3e6e6;
-  --sidebar-ring: #0f6e6e;
-  --sidebar-muted: #3a464c;
-  --sidebar-faint: #5f6b72;
+  --sidebar-accent: #dfe7f4;
+  --sidebar-accent-foreground: #04357a;
+  --sidebar-border: #e4dfd6;
+  --sidebar-ring: #044095;
+  --sidebar-muted: #3a4650;
+  --sidebar-faint: #5c6770;
 
   --red: #b42318;
   --red-bg: #fef3f2;
@@ -158,58 +158,58 @@
   --green-bg: #ecfdf3;
   --green-border: #abefc6;
 
-  --chart-1: #0f6e6e;
-  --chart-2: #4fa39d;
-  --chart-3: #a6d3ce;
-  --chart-4: #cbd2d3;
+  --chart-1: #044095;
+  --chart-2: #3f72bf;
+  --chart-3: #a3bde3;
+  --chart-4: #cfc9be;
 }
 
 .dark {
-  --background: #0e1314;
+  --background: #0b131a;
   --foreground: #e8eeef;
-  --card: #151c1e;
+  --card: #121c25;
   --card-foreground: #e8eeef;
-  --popover: #151c1e;
+  --popover: #121c25;
   --popover-foreground: #e8eeef;
-  --primary: #3bb5ac;
-  --primary-foreground: #04201e;
-  --secondary: #1b2427;
+  --primary: #6ea8f5;
+  --primary-foreground: #04203f;
+  --secondary: #18232e;
   --secondary-foreground: #e8eeef;
-  --muted: #1b2427;
+  --muted: #18232e;
   --muted-foreground: #a7b4b8;
-  --accent: #123331;
-  --accent-foreground: #7ad8cf;
+  --accent: #132a4a;
+  --accent-foreground: #a9c8f7;
   --destructive: #fda29b;
-  --border: #263135;
-  --input: #263135;
-  --ring: #3bb5ac;
+  --border: #24303b;
+  --input: #24303b;
+  --ring: #6ea8f5;
 
-  --subtle: #1b2427;
+  --subtle: #18232e;
   --faint: #93a1a6;
-  --divider: #1f292c;
+  --divider: #1c2732;
   --border-strong: #4a5a60;
-  --accent-border: #2b5e59;
-  --accent-border-strong: #2b5e59;
-  --row-selected: #15292a;
-  --ai-strip: #132422;
-  --skeleton: #212b2e;
-  --avatar: #1e3a38;
-  --avatar-foreground: #9be3db;
+  --accent-border: #2b4c80;
+  --accent-border-strong: #2b4c80;
+  --row-selected: #142338;
+  --ai-strip: #111f33;
+  --skeleton: #1f2a35;
+  --avatar: #1c3256;
+  --avatar-foreground: #b4cff7;
   --overlay: rgb(0 0 0 / 0.6);
   --inverse: #e8eeef;
   --inverse-foreground: #0f1a1c;
   --thread-new: #211b10;
-  --thread-outgoing: #11181a;
+  --thread-outgoing: #0f1820;
   --chart-baseline: #4a5a60;
 
-  --sidebar: #11181a;
+  --sidebar: #0f1820;
   --sidebar-foreground: #e8eeef;
-  --sidebar-primary: #3bb5ac;
-  --sidebar-primary-foreground: #04201e;
-  --sidebar-accent: #16302e;
-  --sidebar-accent-foreground: #7ad8cf;
-  --sidebar-border: #263135;
-  --sidebar-ring: #3bb5ac;
+  --sidebar-primary: #6ea8f5;
+  --sidebar-primary-foreground: #04203f;
+  --sidebar-accent: #16294a;
+  --sidebar-accent-foreground: #a9c8f7;
+  --sidebar-border: #24303b;
+  --sidebar-ring: #6ea8f5;
   --sidebar-muted: #b9c5c8;
   --sidebar-faint: #93a1a6;
 
@@ -227,9 +227,9 @@
   --green-bg: #0f2a1d;
   --green-border: #1f5a3c;
 
-  --chart-1: #3bb5ac;
-  --chart-2: #2b8a83;
-  --chart-3: #1f5a55;
+  --chart-1: #6ea8f5;
+  --chart-2: #3f72bf;
+  --chart-3: #24477f;
   --chart-4: #4a5a60;
 }
 

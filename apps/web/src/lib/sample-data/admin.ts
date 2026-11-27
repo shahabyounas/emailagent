@@ -7,7 +7,7 @@ export const insights = {
     { label: "Sent unchanged or lightly edited", value: "64%", note: "Of 3,540 drafts" },
     { label: "Coverage: customer emails with a draft", value: "88%", note: "Rest: Needs a look or handed off" },
     { label: "Wrongly skipped (rescued)", value: "0.6%", note: "Of skipped emails" },
-    { label: "AI cost", value: "9p", note: "per draft · £310 this month" },
+    { label: "AI cost", value: "12¢", note: "per draft · $410 this month" },
   ],
   /** Minutes of median first-response time per week; baseline is 220 min (3 h 40). */
   weeks: [
@@ -34,9 +34,9 @@ export const insights = {
     { name: "Other", count: 10 },
   ],
   byMailbox: [
-    { name: "ops@northline.example", drafts: "2,180", accepted: "68%", review: "1 min 28 s" },
-    { name: "quotes@northline.example", drafts: "964", accepted: "55%", review: "1 min 52 s" },
-    { name: "daniel.osei@northline.example", drafts: "396", accepted: "61%", review: "1 min 41 s" },
+    { name: "ops@sepatra.ai", drafts: "2,180", accepted: "68%", review: "1 min 28 s" },
+    { name: "quote@sepatra.ai", drafts: "964", accepted: "55%", review: "1 min 52 s" },
+    { name: "daniel.osei@sepatra.ai", drafts: "396", accepted: "61%", review: "1 min 41 s" },
   ],
   byPerson: [
     { name: "Amira Khan", drafts: "1,410", accepted: "66%", review: "1 min 30 s" },
@@ -80,12 +80,12 @@ export const traces: Record<string, AgentTrace> = {
     date: "27 Nov",
     outcome: "Sent unchanged by Amira",
     events: [
-      { time: "09:14:06", icon: "mail", tone: "neutral", title: "Email received", detail: "From lena.hart@kestrelhome.example to ops@northline.example" },
+      { time: "09:14:06", icon: "mail", tone: "neutral", title: "Email received", detail: "From lena.hart@kestrelhome.example to ops@sepatra.ai" },
       { time: "09:14:06", icon: "rules", tone: "neutral", title: "Rules checked", detail: "12 rules checked, none matched. Passed to the classifier.", duration: "40 ms" },
       { time: "09:14:07", icon: "tag", tone: "accent", title: "Classified: reply needed", detail: "Category Shipment status · confidence High · “Customer asks where a late shipment is.”", duration: "0.8 s" },
       { time: "09:14:08", icon: "tool", tone: "neutral", title: "Tool: find_customer", code: "sender = lena.hart@kestrelhome.example", detail: "Kestrel Home Goods · KHG-0192", duration: "0.4 s" },
-      { time: "09:14:09", icon: "tool", tone: "neutral", title: "Tool: get_shipment", code: "reference = SHP-10422", detail: "In transit · customs cleared Felixstowe 27 Nov 07:52 · ETA 28 Nov 08:00–12:00", duration: "0.9 s" },
-      { time: "09:14:10", icon: "tool", tone: "neutral", title: "Tool: search_policies", code: 'query = "delivery delay", branch = UK', detail: "Customer terms 2026 §4.2 Delivery delays", duration: "0.6 s" },
+      { time: "09:14:09", icon: "tool", tone: "neutral", title: "Tool: get_shipment", code: "reference = SHP-10422", detail: "In transit · customs cleared Savannah 27 Nov 07:52 · ETA 28 Nov 08:00–12:00", duration: "0.9 s" },
+      { time: "09:14:10", icon: "tool", tone: "neutral", title: "Tool: search_policies", code: 'query = "delivery delay", branch = US', detail: "Customer terms 2026 §4.2 Delivery delays", duration: "0.6 s" },
       { time: "09:14:10", icon: "tool", tone: "neutral", title: "Tool: search_past_replies", code: "customer = KHG-0192, category = Shipment status", detail: "3 replies found · best match sent 3 Nov", duration: "0.5 s" },
       { time: "09:14:18", icon: "ai", tone: "accent", title: "Draft written", detail: "96 words · company voice · signed as the mailbox’s default sender", duration: "7.6 s" },
       { time: "09:14:19", icon: "check", tone: "green", title: "Post-run checks passed", detail: "Reference SHP-10422 found in shipment data ✓ · Date 28 Nov 08:00–12:00 matches ETA ✓", duration: "0.3 s" },
@@ -94,11 +94,11 @@ export const traces: Record<string, AgentTrace> = {
       { time: "09:22:36", icon: "send", tone: "green", title: "Sent by Amira Khan from the app", detail: "Unchanged · undo window passed" },
     ],
     costs: [
-      { label: "Classify:", detail: "small model · 1,240 tokens · 0.2p" },
-      { label: "Draft:", detail: "large model · 9,860 tokens · 7.9p" },
-      { label: "Grader:", detail: "small model · 2,110 tokens · 0.4p" },
+      { label: "Classify:", detail: "small model · 1,240 tokens · 0.3¢" },
+      { label: "Draft:", detail: "large model · 9,860 tokens · 10¢" },
+      { label: "Grader:", detail: "small model · 2,110 tokens · 0.5¢" },
     ],
-    total: "Total 8.5p",
+    total: "Total 11¢",
     summary: [
       ["Category", "Shipment status"],
       ["Confidence", "High"],
@@ -135,8 +135,8 @@ export const auditEvents: AuditEvent[] = [
   { time: "09:14:07", who: "Classifier", system: true, action: "Classified", item: "Where is SHP-10422?", details: "Shipment status · High · reply needed" },
   { time: "09:02:30", who: "Agent", system: true, action: "Draft written to Outlook", item: "DR-88207 · Damaged pallets on BK-55871", details: "Red flag: complaint · 2 of 2 checks passed", draftRef: "DR-88207" },
   { time: "08:51:18", who: "Amira Khan", system: false, action: "Sent from Outlook", item: "DR-88196 · Change collection date BK-56002", details: "Light edit · 14 words added", draftRef: "DR-88196" },
-  { time: "08:47:55", who: "Agent", system: true, action: "Price check failed", item: "DR-88194 · Re: Quote: 6 pallets…", details: "£1,840 not found in rate-card results", draftRef: "DR-88194" },
-  { time: "08:30:00", who: "System", system: true, action: "Mailbox sync failed", item: "accounts@northline.example", details: "Access removed in Microsoft 365" },
+  { time: "08:47:55", who: "Agent", system: true, action: "Price check failed", item: "DR-88194 · Re: Quote: 6 pallets…", details: "$1,840 not found in rate-card results", draftRef: "DR-88194" },
+  { time: "08:30:00", who: "System", system: true, action: "Mailbox sync failed", item: "accounts@sepatra.ai", details: "Access removed in Microsoft 365" },
 ]
 
 export type Health = "Healthy" | "Renewing" | "Failing"
@@ -151,10 +151,10 @@ export const mailboxes: {
   enabled: boolean
   note: string
 }[] = [
-  { address: "ops@northline.example", type: "Shared", group: "NL-UK-Operations", health: "Healthy", lastSync: "1 min ago", shadow: false, enabled: true, note: "Live since 3 Nov" },
-  { address: "quotes@northline.example", type: "Shared", group: "NL-UK-Quotes", health: "Renewing", lastSync: "4 min ago", shadow: true, enabled: true, note: "In shadow since 20 Nov · 112 drafts rated" },
-  { address: "daniel.osei@northline.example", type: "Personal", group: "Owner (opted in)", health: "Healthy", lastSync: "2 min ago", shadow: false, enabled: true, note: "Live since 10 Nov" },
-  { address: "accounts@northline.example", type: "Shared", group: "NL-UK-Accounts", health: "Failing", lastSync: "26 Nov, 17:10", shadow: true, enabled: true, note: "Connection failing" },
+  { address: "ops@sepatra.ai", type: "Shared", group: "SEP-US-Operations", health: "Healthy", lastSync: "1 min ago", shadow: false, enabled: true, note: "Live since 3 Nov" },
+  { address: "quote@sepatra.ai", type: "Shared", group: "SEP-US-Quotes", health: "Renewing", lastSync: "4 min ago", shadow: true, enabled: true, note: "In shadow since 20 Nov · 112 drafts rated" },
+  { address: "daniel.osei@sepatra.ai", type: "Personal", group: "Owner (opted in)", health: "Healthy", lastSync: "2 min ago", shadow: false, enabled: true, note: "Live since 10 Nov" },
+  { address: "accounts@sepatra.ai", type: "Shared", group: "SEP-US-Accounts", health: "Failing", lastSync: "26 Nov, 17:10", shadow: true, enabled: true, note: "Connection failing" },
 ]
 
 export type RuleType = "Allow" | "Block" | "Force include" | "Force skip"
@@ -172,7 +172,7 @@ export const rules: {
   { order: 2, type: "Force skip", field: "Header", value: "Auto-Submitted: auto-replied", scope: "Global", hits: "41", enabled: true },
   { order: 3, type: "Force skip", field: "Header", value: "List-Unsubscribe present (bulk mail)", scope: "Global", hits: "118", enabled: true },
   { order: 4, type: "Force skip", field: "Subject", value: 'starts with "Delivery Status Notification"', scope: "Global", hits: "9", enabled: true },
-  { order: 5, type: "Force include", field: "Body keyword", value: "claim", scope: "UK branch", hits: "6", enabled: true },
+  { order: 5, type: "Force include", field: "Body keyword", value: "claim", scope: "US branch", hits: "6", enabled: true },
   { order: 6, type: "Block", field: "Sender", value: "noreply@freight-weekly.example", scope: "Global", hits: "5", enabled: false },
 ]
 
@@ -217,7 +217,7 @@ export const knowledgeSections: Record<string, { summary: string; sections: { h:
   "Claims and damages policy 2026.pdf": {
     summary: "Ready · 12 sections found · from 1 Dec 2026 · replaces the 2025 policy",
     sections: [
-      { h: "1. Scope", t: "Applies to all road and road-ferry consignments handled by the UK branch." },
+      { h: "1. Scope", t: "Applies to all truck and ocean consignments handled by the US branch." },
       { h: "2. Reporting damage", t: "Visible damage must be noted on the delivery note at the time of delivery." },
       { h: "3.1 Time limits", t: "Claims for visible damage must be reported within 7 days of delivery, with photos." },
       { h: "3.3 Our response", t: "The claims team acknowledges every claim within 2 working days." },
@@ -229,28 +229,28 @@ export const knowledgeSections: Record<string, { summary: string; sections: { h:
 export type AccessRole = "Reviewer" | "Team lead" | "Admin"
 
 export const accessMappings: { name: string; sub: string; kind: "group" | "person"; role: AccessRole; mailboxes: string[] }[] = [
-  { name: "NL-UK-Operations", sub: "Microsoft group · 4 members", kind: "group", role: "Reviewer", mailboxes: ["ops@"] },
-  { name: "NL-UK-Quotes", sub: "Microsoft group · 3 members", kind: "group", role: "Reviewer", mailboxes: ["quotes@"] },
-  { name: "NL-UK-Accounts", sub: "Microsoft group · 2 members", kind: "group", role: "Reviewer", mailboxes: ["accounts@"] },
-  { name: "NL-UK-Team-Leads", sub: "Microsoft group · 2 members", kind: "group", role: "Team lead", mailboxes: ["ops@", "quotes@", "accounts@"] },
-  { name: "Priya Shah", sub: "priya.shah@northline.example", kind: "person", role: "Admin", mailboxes: ["All mailboxes"] },
+  { name: "SEP-US-Operations", sub: "Microsoft group · 4 members", kind: "group", role: "Reviewer", mailboxes: ["ops@"] },
+  { name: "SEP-US-Quotes", sub: "Microsoft group · 3 members", kind: "group", role: "Reviewer", mailboxes: ["quote@"] },
+  { name: "SEP-US-Accounts", sub: "Microsoft group · 2 members", kind: "group", role: "Reviewer", mailboxes: ["accounts@"] },
+  { name: "SEP-US-Team-Leads", sub: "Microsoft group · 2 members", kind: "group", role: "Team lead", mailboxes: ["ops@", "quote@", "accounts@"] },
+  { name: "Priya Shah", sub: "priya.shah@sepatra.ai", kind: "person", role: "Admin", mailboxes: ["All mailboxes"] },
   { name: "Daniel Osei", sub: "Personal inbox, opted in", kind: "person", role: "Reviewer", mailboxes: ["daniel.osei@"] },
 ]
 
 /** Model names are placeholders until a provider is chosen per step (see the architecture doc). */
 export const modelSteps = [
-  { step: "Classify", model: "[small model]", what: "Reply needed, category, confidence", cost: "≈ 0.2p / email" },
-  { step: "Draft", model: "[large model]", what: "Tool calls and the reply draft", cost: "≈ 8p / draft" },
-  { step: "Embeddings", model: "[embedding model]", what: "Finds similar past replies and policy sections", cost: "≈ 0.01p / email" },
-  { step: "Grader", model: "[small model]", what: "Scores tone and completeness after checks", cost: "≈ 0.4p / draft" },
+  { step: "Classify", model: "[small model]", what: "Reply needed, category, confidence", cost: "≈ 0.3¢ / email" },
+  { step: "Draft", model: "[large model]", what: "Tool calls and the reply draft", cost: "≈ 10¢ / draft" },
+  { step: "Embeddings", model: "[embedding model]", what: "Finds similar past replies and policy sections", cost: "≈ 0.01¢ / email" },
+  { step: "Grader", model: "[small model]", what: "Scores tone and completeness after checks", cost: "≈ 0.5¢ / draft" },
 ]
 
 export const voice = {
   styleGuide:
-    "Clear, warm and direct. Lead with the answer, then the detail. Short sentences, British English. Apologise once when we are at fault, and never blame the customer. Give exact dates and times from our systems; never guess.",
+    "Clear, warm and direct. Lead with the answer, then the detail. Short sentences, American English. Apologize once when we are at fault, and never blame the customer. Give exact dates and times from our systems; never guess.",
   use: ["delivery window", "collection", "we’ll", "pallet"],
   avoid: ["ASAP", "kindly", "per my last email", "unfortunately"],
   greeting: "Hi {first name},",
   signOff: "Kind regards,",
-  signature: "{reviewer name}\n{reviewer role}, Northline Freight",
+  signature: "{reviewer name}\n{reviewer role}, SEPATRA",
 }

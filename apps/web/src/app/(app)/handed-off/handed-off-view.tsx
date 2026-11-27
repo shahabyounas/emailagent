@@ -10,7 +10,8 @@ import { GridHead, GridRow, GridTable, TwoLine } from "@/components/app/grid-tab
 import { showInfoToast } from "@/components/app/toasts"
 import { Button, buttonVariants } from "@/components/ui/button"
 
-const COLUMNS = "200px minmax(0, 1fr) 260px 64px 300px"
+const LABELS = ["Sender · customer", "Subject", "Why it was handed off", "Age", "Actions"]
+const COLUMNS = "12.5rem minmax(0, 1fr) 16.25rem 4rem 18.75rem"
 const reasons = ["All", ...Array.from(new Set(handedOff.map((h) => h.reason)))]
 
 export function HandedOffView() {
@@ -33,22 +34,16 @@ export function HandedOffView() {
         </ToggleChip>
         <FilterChip label="Reason" value={reason} options={reasons} onChange={setReason} />
       </div>
-      <GridTable minWidth={960}>
-        <GridHead columns={COLUMNS} className="gap-4">
-          <span>Sender · customer</span>
-          <span>Subject</span>
-          <span>Why it was handed off</span>
-          <span>Age</span>
-          <span>Actions</span>
-        </GridHead>
+      <GridTable wide>
+        <GridHead columns={COLUMNS} labels={LABELS} className="gap-4" />
         {rows.map((r) => (
-          <GridRow key={r.id} columns={COLUMNS} className="min-h-[68px] gap-4 py-2">
+          <GridRow labels={LABELS} key={r.id} columns={COLUMNS} className="min-h-[4.25em] gap-4 py-2">
             <TwoLine primary={r.sender} secondary={r.customer} />
             <TwoLine primary={r.subject} secondary={r.preview} primaryClassName="font-normal" />
             <span className="flex min-w-0 flex-col gap-1">
               <span
                 className={cn(
-                  "inline-flex h-[22px] items-center self-start rounded-md border px-2 text-xs font-semibold",
+                  "inline-flex h-[1.375em] items-center self-start rounded-md border px-2 text-xs font-semibold",
                   r.tone === "red" && "border-red-border bg-red-bg text-red",
                   r.tone === "amber" && "border-amber-border bg-amber-bg text-amber",
                   r.tone === "neutral" && "border-border bg-subtle text-foreground/85"
@@ -58,10 +53,10 @@ export function HandedOffView() {
               </span>
               <span className="text-xs leading-4 text-muted-foreground">{r.detail}</span>
             </span>
-            <span className="text-[13px] text-muted-foreground">{r.age}</span>
+            <span className="text-[0.8125rem] text-muted-foreground">{r.age}</span>
             <span className="flex flex-wrap gap-1.5">
               {r.doneBy ? (
-                <span className="text-[13px] text-muted-foreground">Done by {r.doneBy}</span>
+                <span className="text-[0.8125rem] text-muted-foreground">Done by {r.doneBy}</span>
               ) : (
                 <>
                   <a

@@ -5,7 +5,7 @@ const amber = (text: string, tip: string): Segment => ({ text, mark: "amber", ti
 const red = (text: string, tip: string): Segment => ({ text, mark: "red", tip })
 const ref = (text: string, tip: string): Segment => ({ text, mark: "ref", tip })
 
-const sign = (name: string, role: string) => [p(`Kind regards,\n${name}\n${role}, Northline Freight`)]
+const sign = (name: string, role: string) => [p(`Kind regards,\n${name}\n${role}, SEPATRA`)]
 
 /* ---------- Kestrel · shipment status ---------- */
 
@@ -27,7 +27,7 @@ const kestrelSources: SourceCard[] = [
     title: "SHP-10422",
     rows: [
       { k: "Status", v: "In transit", bold: true },
-      { k: "Last milestone", v: "Customs cleared, Felixstowe, 27 Nov 07:52" },
+      { k: "Last milestone", v: "Customs cleared, Savannah, 27 Nov 07:52" },
       { k: "ETA", v: "28 Nov, 08:00 to 12:00", bold: true },
     ],
     link: "Open shipment",
@@ -57,7 +57,7 @@ const kestrelBody = (withDriverCall: boolean): DraftVersion["paragraphs"] =>
       p("Thanks for checking in. Shipment "),
       ref("SHP-10422", "From the shipment record · check passed"),
       p(
-        " cleared UK customs at Felixstowe this morning, which caused the one-day delay. It is now on its way to our Leeds depot and is due for delivery to your Wakefield warehouse on "
+        " cleared US customs at Savannah this morning, which caused the one-day delay. It is now on its way to our Atlanta depot and is due for delivery to your Greenville warehouse on "
       ),
       amber("Friday 28 November, between 08:00 and 12:00", "Promises a date · matches the shipment ETA"),
       p("."),
@@ -86,7 +86,7 @@ const kestrel: DraftDetail = {
   category: "Shipment status",
   urgency: "high",
   mailbox: "ops@",
-  from: "ops@northline.example",
+  from: "ops@sepatra.ai",
   to: "Lena Hart <lena.hart@kestrelhome.example>",
   thread: [
     {
@@ -167,7 +167,7 @@ const halden: DraftDetail = {
   category: "Complaint or claim",
   urgency: "high",
   mailbox: "My inbox",
-  from: "amira.khan@northline.example",
+  from: "amira.khan@sepatra.ai",
   to: "Tom Reyes <tom.reyes@halden-outdoor.example>",
   thread: [
     {
@@ -181,7 +181,7 @@ const halden: DraftDetail = {
       files: ["IMG_2041.jpg", "IMG_2042.jpg"],
     },
   ],
-  attachments: [{ name: "Claim form — damages (UK).pdf", size: "84 KB" }],
+  attachments: [{ name: "Claim form — damages (US).pdf", size: "84 KB" }],
   redBanner: { title: "Complaint:", text: "check the tone and every commitment before sending." },
   steps: [
     { state: "done", label: "Classified as Complaint or claim · High confidence" },
@@ -287,24 +287,24 @@ const brandtCustomer: SourceCard = {
 const brandtRateCard = (matches: boolean): SourceCard => ({
   kind: "rateCard",
   type: "Price breakdown · rate card",
-  title: "Manchester → Rotterdam, road + ferry",
+  title: "Charlotte → Rotterdam, truck + ocean",
   rows: [
     { k: "Load", v: "6 pallets · 2,400 kg" },
-    { k: "Base", v: "£1,320", mono: true },
-    { k: "Fuel surcharge", v: "£158", mono: true },
-    { k: "Ferry", v: "£210", mono: true },
-    { k: "Total", v: "£1,688 excl. VAT", mono: true, bold: true },
+    { k: "Base", v: "$1,320", mono: true },
+    { k: "Fuel surcharge", v: "$158", mono: true },
+    { k: "Ocean freight", v: "$210", mono: true },
+    { k: "Total", v: "$1,688 excl. VAT", mono: true, bold: true },
     { k: "Valid", v: "14 days" },
   ],
   link: "Open rate card",
-  badge: matches ? { result: "pass", label: "Matches draft" } : { result: "fail", label: "Draft says £1,840" },
+  badge: matches ? { result: "pass", label: "Matches draft" } : { result: "fail", label: "Draft says $1,840" },
 })
 
 const brandtPastReply: SourceCard = {
   kind: "reply",
   type: "Similar past reply",
   title: "Sent 23 Nov to Brandt Ceramics",
-  quote: "Thanks Sofia. For 6 pallets (2,400 kg) the total is £1,688 excluding VAT…",
+  quote: "Thanks Sofia. For 6 pallets (2,400 kg) the total is $1,688 excluding VAT…",
   link: "Open reply",
 }
 
@@ -312,7 +312,7 @@ const brandtBody = (price: Segment): DraftVersion["paragraphs"] => [
   [p("Hi Sofia,")],
   [
     p(
-      "Yes, the price includes the ferry crossing. For 6 pallets (2,400 kg) from Manchester to Rotterdam by road and ferry, the total is "
+      "Yes, the price includes ocean freight. For 6 pallets (2,400 kg) from Charlotte to Rotterdam by truck and ocean freight, the total is "
     ),
     price,
     p(" excluding VAT, including the fuel surcharge. The quote is valid for 14 days."),
@@ -334,12 +334,12 @@ const collectionFlag = {
 const brandt: DraftDetail = {
   id: "r8",
   draftRef: "DR-88194",
-  subject: "Re: Quote: 6 pallets Manchester to Rotterdam",
+  subject: "Re: Quote: 6 pallets Charlotte to Rotterdam",
   customer: "Brandt Ceramics",
   category: "Quote request",
   urgency: "normal",
-  mailbox: "quotes@",
-  from: "quotes@northline.example",
+  mailbox: "quote@",
+  from: "quote@sepatra.ai",
   to: "Sofia Brandt <sofia@brandtceramics.example>",
   thread: [
     {
@@ -348,7 +348,7 @@ const brandt: DraftDetail = {
       name: "Sofia Brandt",
       time: "Mon 23 Nov, 15:20",
       collapsed: true,
-      snippet: "Could you quote for 6 pallets, 2,400 kg, from our Manchester site to Rotterdam?",
+      snippet: "Could you quote for 6 pallets, 2,400 kg, from our Charlotte site to Rotterdam?",
     },
     {
       id: "m2",
@@ -358,7 +358,7 @@ const brandt: DraftDetail = {
       collapsed: true,
       outgoing: true,
       tag: "Sent with AI help",
-      snippet: "Thanks Sofia. For 6 pallets (2,400 kg) the total is £1,688 excluding VAT…",
+      snippet: "Thanks Sofia. For 6 pallets (2,400 kg) the total is $1,688 excluding VAT…",
     },
     {
       id: "m3",
@@ -367,46 +367,46 @@ const brandt: DraftDetail = {
       email: "sofia@brandtceramics.example",
       time: "Today, 08:47",
       tag: "Latest from customer",
-      body: "Hi Daniel,\n\nThanks. Can you confirm the price includes the ferry crossing? If so we’d like to book collection for next Tuesday.\n\nBest,\nSofia",
+      body: "Hi Daniel,\n\nThanks. Can you confirm the price includes ocean freight? If so we’d like to book collection for next Tuesday.\n\nBest,\nSofia",
     },
   ],
   attachments: [],
-  redBanner: { title: "Price not verified:", text: "£1,840 did not come from the rate card." },
+  redBanner: { title: "Price not verified:", text: "$1,840 did not come from the rate card." },
   steps: [
     { state: "done", label: "Classified as Quote request · High confidence" },
     { state: "done", label: "Identified customer: Brandt Ceramics" },
-    { state: "done", label: "Calculated the rate-card price · £1,688" },
+    { state: "done", label: "Calculated the rate-card price · $1,688" },
     { state: "doing", label: "Reading the earlier quote" },
     { state: "todo", label: "Writing the draft" },
     { state: "todo", label: "Checking prices, dates and references" },
   ],
   initial: {
-    paragraphs: brandtBody(red("£1,840", "Price not verified · did not come from the rate card")),
+    paragraphs: brandtBody(red("$1,840", "Price not verified · did not come from the rate card")),
     flags: [
       {
         kind: "red",
         title: "Price not verified",
-        note: "£1,840 did not come from the rate card. The rate-card result is £1,688, the price quoted on 23 Nov.",
+        note: "$1,840 did not come from the rate card. The rate-card result is $1,688, the price quoted on 23 Nov.",
         confirm: "I have checked this price.",
       },
       collectionFlag,
     ],
     checks: [
-      { result: "fail", label: "£1,840 not found in any rate-card result" },
+      { result: "fail", label: "$1,840 not found in any rate-card result" },
       { result: "pass", label: "Route and weight match the rate card" },
     ],
     confidence: { level: "Medium", note: "The new figure doesn’t match the rate card or the earlier quote." },
     sources: [brandtCustomer, brandtRateCard(false), brandtPastReply],
   },
   priceFix: {
-    label: "Use rate-card price (£1,688)",
+    label: "Use rate-card price ($1,688)",
     version: {
-      paragraphs: brandtBody(amber("£1,688", "Contains a price · matches the rate card")),
+      paragraphs: brandtBody(amber("$1,688", "Contains a price · matches the rate card")),
       flags: [
-        { kind: "amber", title: "Contains a price", note: "£1,688 matches the rate-card result. Check passed." },
+        { kind: "amber", title: "Contains a price", note: "$1,688 matches the rate-card result. Check passed." },
         collectionFlag,
       ],
-      checks: [{ result: "pass", label: "£1,688 matches the rate-card result" }],
+      checks: [{ result: "pass", label: "$1,688 matches the rate-card result" }],
       confidence: {
         level: "Medium",
         note: "Price corrected to the rate-card result. Collection date still needs a booking.",
@@ -421,12 +421,12 @@ const brandt: DraftDetail = {
 const brandtQuote: DraftDetail = {
   id: "r3",
   draftRef: "DR-88201",
-  subject: "Quote: 6 pallets Manchester to Rotterdam",
+  subject: "Quote: 6 pallets Charlotte to Rotterdam",
   customer: "Brandt Ceramics",
   category: "Quote request",
   urgency: "normal",
-  mailbox: "quotes@",
-  from: "quotes@northline.example",
+  mailbox: "quote@",
+  from: "quote@sepatra.ai",
   to: "Sofia Brandt <sofia@brandtceramics.example>",
   thread: [
     {
@@ -436,7 +436,7 @@ const brandtQuote: DraftDetail = {
       email: "sofia@brandtceramics.example",
       time: "Today, 08:52",
       tag: "Latest from customer",
-      body: "Hello,\n\nCould you quote for 6 pallets, 2,400 kg, from our Manchester site to Rotterdam?\n\nBest,\nSofia",
+      body: "Hello,\n\nCould you quote for 6 pallets, 2,400 kg, from our Charlotte site to Rotterdam?\n\nBest,\nSofia",
     },
   ],
   attachments: [],
@@ -445,15 +445,15 @@ const brandtQuote: DraftDetail = {
     paragraphs: [
       [p("Hi Sofia,")],
       [
-        p("Thanks for your enquiry. For 6 pallets (2,400 kg) from Manchester to Rotterdam by road and ferry, the total is "),
-        amber("£1,688", "Contains a price · matches the rate card"),
-        p(" excluding VAT, including the fuel surcharge and ferry crossing. The quote is valid for 14 days."),
+        p("Thanks for your enquiry. For 6 pallets (2,400 kg) from Charlotte to Rotterdam by truck and ocean freight, the total is "),
+        amber("$1,688", "Contains a price · matches the rate card"),
+        p(" excluding VAT, including the fuel surcharge and ocean freight. The quote is valid for 14 days."),
       ],
       [p("Just reply with a collection date and I’ll book it in.")],
       sign("Daniel Osei", "Account Manager"),
     ],
-    flags: [{ kind: "amber", title: "Contains a price", note: "£1,688 matches the rate-card result. Check passed." }],
-    checks: [{ result: "pass", label: "£1,688 matches the rate-card result" }],
+    flags: [{ kind: "amber", title: "Contains a price", note: "$1,688 matches the rate-card result. Check passed." }],
+    checks: [{ result: "pass", label: "$1,688 matches the rate-card result" }],
     confidence: { level: "High", note: "Route and weight are on the rate card, so the price is calculated." },
     sources: [brandtCustomer, brandtRateCard(true)],
   },
@@ -466,8 +466,8 @@ const unknownSender: DraftDetail = {
   customer: "j.marsh@fastmail.example",
   category: "Quote request",
   urgency: "normal",
-  mailbox: "quotes@",
-  from: "quotes@northline.example",
+  mailbox: "quote@",
+  from: "quote@sepatra.ai",
   to: "j.marsh@fastmail.example",
   thread: [
     {
@@ -476,7 +476,7 @@ const unknownSender: DraftDetail = {
       name: "j.marsh@fastmail.example",
       time: "Today, 08:31",
       tag: "Latest from customer",
-      body: "Hi,\n\nWe’re looking for a regular weekly part-load service from the Midlands. Can you send your rates?\n\nJ. Marsh",
+      body: "Hi,\n\nWe’re looking for a regular weekly part-load service from the Midwest. Can you send your rates?\n\nJ. Marsh",
     },
   ],
   attachments: [],
@@ -489,7 +489,7 @@ const unknownSender: DraftDetail = {
   initial: {
     paragraphs: [
       [p("Hello,")],
-      [p("Thanks for getting in touch about a weekly part-load service from the Midlands.")],
+      [p("Thanks for getting in touch about a weekly part-load service from the Midwest.")],
       [
         p("To quote accurately, could you tell us "),
         amber(
@@ -527,7 +527,7 @@ const orbitChange: DraftDetail = {
   category: "Booking change",
   urgency: "normal",
   mailbox: "ops@",
-  from: "ops@northline.example",
+  from: "ops@sepatra.ai",
   to: "Ravi Mehta <ravi.mehta@orbit-electronics.example>",
   thread: [
     {
@@ -588,7 +588,7 @@ const kestrelInvoice: DraftDetail = {
   category: "Billing",
   urgency: "normal",
   mailbox: "ops@",
-  from: "ops@northline.example",
+  from: "ops@sepatra.ai",
   to: "Accounts <accounts@kestrelhome.example>",
   thread: [
     {
@@ -626,7 +626,7 @@ const lundDocs: DraftDetail = {
   category: "Documents",
   urgency: "low",
   mailbox: "ops@",
-  from: "ops@northline.example",
+  from: "ops@sepatra.ai",
   to: "Mia Lund <mia@lund-co.example>",
   thread: [
     {

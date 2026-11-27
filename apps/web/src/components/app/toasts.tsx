@@ -28,7 +28,7 @@ function ToastShell({
       role="status"
       aria-live="polite"
       className={cn(
-        "flex min-h-11 items-center gap-3 rounded-[10px] border py-1.5 pr-2 pl-3.5 text-sm whitespace-nowrap shadow-[0_12px_28px_rgba(0,0,0,0.22)]",
+        "flex min-h-11 items-center gap-3 rounded-[0.625em] border py-1.5 pr-2 pl-3.5 text-sm whitespace-nowrap shadow-[0_0.75em_1.75em_rgba(0,0,0,0.22)]",
         tone === "inverse" && "border-transparent bg-inverse text-inverse-foreground",
         tone === "error" && "border-red-border bg-red-bg text-red"
       )}
@@ -83,7 +83,7 @@ function UndoToast({
             toast.dismiss(id)
             onUndo()
           }}
-          className="h-[30px] cursor-pointer rounded-[7px] border border-white/30 px-2.5 text-[13px] font-semibold dark:border-black/20"
+          className="h-[1.875em] cursor-pointer rounded-[0.4375em] border border-white/30 px-2.5 text-[0.8125rem] font-semibold dark:border-black/20"
         >
           Undo · {count}s
         </button>
@@ -122,7 +122,7 @@ export function showErrorToast(text: string, onRetry?: () => void) {
               toast.dismiss(id)
               onRetry()
             }}
-            className="h-[30px] cursor-pointer rounded-[7px] border border-red-border bg-card px-2.5 text-[13px] font-semibold text-red"
+            className="h-[1.875em] cursor-pointer rounded-[0.4375em] border border-red-border bg-card px-2.5 text-[0.8125rem] font-semibold text-red"
           >
             Retry
           </button>

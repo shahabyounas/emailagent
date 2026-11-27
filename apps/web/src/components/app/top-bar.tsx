@@ -4,10 +4,12 @@ import { Suspense, useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { useSearchParams } from "next/navigation"
 import { useTheme } from "next-themes"
-import { ChevronDown, CircleHelp, Eye, Inbox, Search } from "lucide-react"
+import { Menu, ChevronDown, CircleHelp, Eye, Inbox, Search } from "lucide-react"
 
 import { workCounts } from "@/lib/sample-data/queue"
 import type { Person } from "@/lib/types"
+import { Sidebar } from "@/components/app/sidebar"
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 import { Kbd } from "@/components/app/kbd"
 import { ShortcutsDialog } from "@/components/app/shortcuts-dialog"
 import { isTypingTarget } from "@/lib/keyboard"
@@ -24,20 +26,21 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 
-const mailboxes = ["All my mailboxes", "ops@", "quotes@", "My inbox"]
+const mailboxes = ["All my mailboxes", "ops@", "quote@", "My inbox"]
 
 function ShadowPill() {
   const params = useSearchParams()
   if (params.get("mode") !== "shadow") return null
   return (
-    <span className="inline-flex h-7 items-center gap-1.5 rounded-full border border-dashed border-border-strong px-2.5 text-[13px] font-medium text-muted-foreground">
+    <span className="inline-flex h-7 items-center gap-1.5 rounded-full border border-dashed border-border-strong px-2.5 text-[0.8125rem] font-medium text-muted-foreground">
       <Eye className="size-3.5" strokeWidth={2} aria-hidden />
-      Shadow mode · quotes@
+      Shadow mode · quote@
     </span>
   )
 }
 
 export function TopBar({ user }: { user: Person }) {
+  const [navigationOpen, setNavigationOpen] = useState(false)
   const searchRef = useRef<HTMLInputElement>(null)
   const [mailbox, setMailbox] = useState(mailboxes[0])
   const [shortcutsOpen, setShortcutsOpen] = useState(false)
@@ -59,7 +62,16 @@ export function TopBar({ user }: { user: Person }) {
   }, [])
 
   return (
-    <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center gap-3 border-b border-border bg-card px-5">
+    <header className="workspace-header sticky top-0 z-30 flex h-14 shrink-0 items-center gap-3 border-b border-border bg-card px-5">
+      <Sheet open={navigationOpen} onOpenChange={setNavigationOpen}>
+        <SheetTrigger render={<Button className="navigation-trigger" size="icon-lg" variant="quiet" aria-label="Open navigation" />}>
+          <Menu aria-hidden />
+        </SheetTrigger>
+        <SheetContent side="left" className="navigation-drawer">
+          <SheetTitle className="sr-only">Navigation</SheetTitle>
+          <Sidebar user={user} onNavigate={() => setNavigationOpen(false)} />
+        </SheetContent>
+      </Sheet>
       <DropdownMenu>
         <DropdownMenuTrigger
           render={
@@ -76,15 +88,15 @@ export function TopBar({ user }: { user: Person }) {
         <DropdownMenuContent className="w-56">
           <DropdownMenuRadioGroup value={mailbox} onValueChange={(v) => setMailbox(v as string)}>
             {mailboxes.map((m) => (
-              <DropdownMenuRadioItem key={m} value={m}>
-                <span className={m.includes("@") ? "font-mono text-[13px]" : undefined}>{m}</span>
+              <DropdownMenuRadioItem closeOnClick key={m} value={m}>
+                <span className={m.includes("@") ? "font-mono text-[0.8125rem]" : undefined}>{m}</span>
               </DropdownMenuRadioItem>
             ))}
           </DropdownMenuRadioGroup>
         </DropdownMenuContent>
       </DropdownMenu>
 
-      <div className="relative min-w-[200px] flex-[0_1_460px]">
+      <div className="workspace-search relative min-w-[12.5em] flex-[0_1_28.75em]">
         <label htmlFor="global-search" className="sr-only">
           Search
         </label>
@@ -103,7 +115,7 @@ export function TopBar({ user }: { user: Person }) {
         <Kbd className="absolute top-2 right-2 font-medium">/</Kbd>
       </div>
 
-      <div className="flex-1" />
+      <div className="header-space flex-1" />
 
       <Suspense fallback={null}>
         <ShadowPill />
@@ -112,10 +124,11 @@ export function TopBar({ user }: { user: Person }) {
       <Button
         variant="quiet"
         size="icon-lg"
+        className="shortcut-trigger"
         aria-label="Keyboard shortcuts"
         onClick={() => setShortcutsOpen(true)}
       >
-        <CircleHelp className="size-[18px]" strokeWidth={1.75} aria-hidden />
+        <CircleHelp className="size-[1.125em]" strokeWidth={1.75} aria-hidden />
       </Button>
 
       <DropdownMenu>
@@ -133,7 +146,7 @@ export function TopBar({ user }: { user: Person }) {
         <DropdownMenuContent align="end" className="w-56">
           <DropdownMenuGroup>
             <DropdownMenuLabel>
-              <span className="block text-[13px] font-semibold text-foreground">{user.name}</span>
+              <span className="block text-[0.8125rem] font-semibold text-foreground">{user.name}</span>
               <span className="block font-normal">{user.email}</span>
             </DropdownMenuLabel>
           </DropdownMenuGroup>
@@ -147,6 +160,7 @@ export function TopBar({ user }: { user: Person }) {
             </DropdownMenuRadioGroup>
           </DropdownMenuGroup>
           <DropdownMenuSeparator />
+          <DropdownMenuItem className="mobile-shortcuts" onClick={() => setShortcutsOpen(true)}>Keyboard shortcuts</DropdownMenuItem>
           <DropdownMenuItem render={<Link href="/welcome" />}>My settings</DropdownMenuItem>
           <DropdownMenuItem render={<Link href="/sign-in" />}>Sign out</DropdownMenuItem>
         </DropdownMenuContent>

@@ -1,17 +1,19 @@
 "use client"
 
-import { useState } from "react"
+import { useRef, useState } from "react"
 import { Upload } from "lucide-react"
 
+import { focusDetailOnNarrowScreen } from "@/lib/focus-detail"
 import { cn } from "@/lib/utils"
 import { knowledgeDocs, knowledgeSections, type DocStatus } from "@/lib/sample-data/admin"
-import { GridHead, GridTable } from "@/components/app/grid-table"
+import { GridCells, GridHead, GridTable } from "@/components/app/grid-table"
 import { PageHeader, Panel } from "@/components/app/page"
 import { StatePill } from "@/components/app/pills"
 import { Button } from "@/components/ui/button"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 
-const COLUMNS = "minmax(0, 1fr) 50px 150px 104px 64px"
+const LABELS = ["Document", "Branch", "Effective", "Status", "Sections"]
+const COLUMNS = "minmax(0, 1fr) 3.125rem 9.375rem 6.5rem 4rem"
 
 const statusPill: Record<DocStatus, { tone: "green" | "neutral" | "red"; icon: "check" | "clock" | "x" }> = {
   Ready: { tone: "green", icon: "check" },
@@ -20,6 +22,7 @@ const statusPill: Record<DocStatus, { tone: "green" | "neutral" | "red"; icon: "
 }
 
 export function KnowledgeView() {
+  const detailRef = useRef<HTMLElement>(null)
   const [selected, setSelected] = useState(knowledgeDocs[0].name)
   const [tab, setTab] = useState("policies")
   const preview = knowledgeSections[selected]
@@ -31,7 +34,7 @@ export function KnowledgeView() {
         description="What the agent may quote. Each document applies to a branch and a date range."
         actions={
           <Button>
-            <Upload className="size-[15px]" strokeWidth={2} aria-hidden />
+            <Upload className="size-[0.9375em]" strokeWidth={2} aria-hidden />
             Upload policy
           </Button>
         }
@@ -46,7 +49,7 @@ export function KnowledgeView() {
             <TabsTrigger
               key={value}
               value={value}
-              className="h-[38px] flex-none rounded-none px-3.5 text-sm font-medium text-muted-foreground after:bg-primary group-data-horizontal/tabs:after:bottom-[-1px] data-active:font-semibold data-active:text-foreground"
+              className="h-[2.375em] flex-none rounded-none px-3.5 text-sm font-medium text-muted-foreground after:bg-primary group-data-horizontal/tabs:after:bottom-[-0.0625em] data-active:font-semibold data-active:text-foreground"
             >
               {label}
             </TabsTrigger>
@@ -55,15 +58,9 @@ export function KnowledgeView() {
       </Tabs>
 
       {tab === "policies" ? (
-        <div className="grid grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] items-start gap-4">
+        <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] items-start gap-4">
           <GridTable>
-            <GridHead columns={COLUMNS}>
-              <span>Document</span>
-              <span>Branch</span>
-              <span>Effective</span>
-              <span>Status</span>
-              <span>Sections</span>
-            </GridHead>
+            <GridHead columns={COLUMNS} labels={LABELS} />
             {knowledgeDocs.map((d) => (
               <div
                 key={d.name}
@@ -72,18 +69,23 @@ export function KnowledgeView() {
               >
                 <button
                   type="button"
-                  onClick={() => setSelected(d.name)}
-                  style={{ gridTemplateColumns: COLUMNS }}
+                  onClick={() => {
+                  setSelected(d.name)
+                  focusDetailOnNarrowScreen(detailRef.current)
+                }}
+                  style={{ "--columns": COLUMNS } as React.CSSProperties}
                   className="grid min-h-14 w-full cursor-pointer items-center gap-3 px-4 text-left"
                 >
-                  <span className="flex min-w-0 flex-col">
-                    <span className="truncate text-sm font-medium">{d.name}</span>
-                    <span className="text-xs text-muted-foreground">Uploaded by {d.by}</span>
-                  </span>
-                  <span className="text-[13px] text-muted-foreground">UK</span>
-                  <span className="text-[13px]">{d.dates}</span>
-                  <StatePill {...statusPill[d.status]}>{d.status}</StatePill>
-                  <span className="text-[13px]">{d.sections}</span>
+                  <GridCells labels={LABELS}>
+                    <span className="flex min-w-0 flex-col">
+                      <span className="truncate text-sm font-medium">{d.name}</span>
+                      <span className="text-xs text-muted-foreground">Uploaded by {d.by}</span>
+                    </span>
+                    <span className="text-[0.8125rem] text-muted-foreground">US</span>
+                    <span className="text-[0.8125rem]">{d.dates}</span>
+                    <StatePill {...statusPill[d.status]}>{d.status}</StatePill>
+                    <span className="text-[0.8125rem]">{d.sections}</span>
+                  </GridCells>
                 </button>
                 {d.status === "Failed" && (
                   <div className="mx-4 mb-3 rounded-lg border border-red-border bg-red-bg px-2.5 py-2 text-xs text-red">
@@ -94,24 +96,24 @@ export function KnowledgeView() {
             ))}
           </GridTable>
 
-          <Panel aria-label="Extracted text preview">
-            <div className="flex flex-col gap-1 border-b border-border px-[18px] py-3.5">
-              <h2 className="text-[15px] font-semibold">{selected}</h2>
-              <span className="text-[13px] text-muted-foreground">
+          <Panel ref={detailRef} tabIndex={-1} aria-label="Extracted text preview">
+            <div className="flex flex-col gap-1 border-b border-border px-[1.125em] py-3.5">
+              <h2 className="text-[0.9375rem] font-semibold">{selected}</h2>
+              <span className="text-[0.8125rem] text-muted-foreground">
                 {preview?.summary ?? "Select a ready document to preview its extracted sections."}
               </span>
             </div>
             {preview && (
               <>
-                <ol className="flex flex-col gap-2.5 px-[18px] py-3">
+                <ol className="flex flex-col gap-2.5 px-[1.125em] py-3">
                   {preview.sections.map((s) => (
-                    <li key={s.h} className="flex flex-col gap-[3px] border-b border-divider pb-2.5">
-                      <span className="text-[13px] font-semibold">{s.h}</span>
-                      <span className="text-xs leading-[17px] text-muted-foreground">{s.t}</span>
+                    <li key={s.h} className="flex flex-col gap-[0.1875em] border-b border-divider pb-2.5">
+                      <span className="text-[0.8125rem] font-semibold">{s.h}</span>
+                      <span className="text-xs leading-[1.0625rem] text-muted-foreground">{s.t}</span>
                     </li>
                   ))}
                 </ol>
-                <div className="px-[18px] pb-3.5 text-xs text-muted-foreground">
+                <div className="px-[1.125em] pb-3.5 text-xs text-muted-foreground">
                   + {preview.more} more sections ·{" "}
                   <a href="#" className="font-semibold text-accent-foreground hover:underline">
                     Open full text
